@@ -4,9 +4,9 @@ Welcome to the TESTAR_dev wiki!
 
 ### High priority tasks
 * fix text input actions (Pekka will look into this by 4 Feb)
+* bring to foreground / multiple SUT processes (Fernando in Qualitate case, Pekka in Ponsse case)
 
 ### Medium priority tasks
-* bring to foreground / multiple SUT processes
 
 ### Low priority tasks
 * HTML report using the new template from Prodevelop
