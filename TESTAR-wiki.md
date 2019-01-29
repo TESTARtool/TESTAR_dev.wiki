@@ -9,4 +9,4 @@ Welcome to the TESTAR_dev wiki!
 * bring to foreground / multiple SUT processes
 
 ### Low priority tasks
-* 
+* HTML report using the new template from Prodevelop
