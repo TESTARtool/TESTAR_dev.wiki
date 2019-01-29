@@ -3,7 +3,7 @@ Welcome to the TESTAR_dev wiki!
 ## TESTAR development task list for prioritization:
 
 ### High priority tasks
-* fix text input actions
+* fix text input actions (Pekka will look into this by 4 Feb)
 
 ### Medium priority tasks
 * bring to foreground / multiple SUT processes
