@@ -14,3 +14,4 @@ Welcome to the TESTAR_dev wiki!
 ### Think priority
 * Issue 139 Refactor View mode + screenshot problems
 * Issue 146 Record mode problems saving actions
+* Qt GUI apps
