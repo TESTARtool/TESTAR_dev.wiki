@@ -10,3 +10,7 @@ Welcome to the TESTAR_dev wiki!
 
 ### Low priority tasks
 * HTML report using the new template from Prodevelop
+
+### Think priority
+* Issue 139 Refactor View mode + screenshot problems
+* Issue 146 Record mode problems saving actions
