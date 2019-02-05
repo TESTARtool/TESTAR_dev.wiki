@@ -3,7 +3,7 @@
 - update ProDevelop
 - email from Turk
 - update Qualitate
-- play mode (issue121_replay)
+- play mode (issue121_replay) -> discuss on refactor week? 13-17 may
 - pull requests
 - 13 may code week NL en TestNet tutorial (15 may)
 - ICSE —> 2page PONSE
