@@ -8,5 +8,6 @@
 - 13 may code week NL
 - ICSE —> 2page PONSE
 - TFM description for MITSS
-- ICTOPEN
+- ICTOPEN (19/20 maart Hilversum)
 - 13 may Code Week (NL)
+- TestNet?
