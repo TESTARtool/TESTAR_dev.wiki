@@ -3,10 +3,11 @@ Welcome to the TESTAR_dev wiki!
 ## TESTAR development task list for prioritization:
 
 ### High priority tasks
-* fix text input actions (Pekka will look into this by 4 Feb)
 * bring to foreground / multiple SUT processes (Fernando in Qualitate/ProDevelop case, Pekka in Ponsse case)
+* testing model extraction and graph database functionalities
 
 ### Medium priority tasks
+* recording user actions and GUI test scripts into model and using the model in action selection
 
 ### Low priority tasks
 * HTML report using the new template from Prodevelop
