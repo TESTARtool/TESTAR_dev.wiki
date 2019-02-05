@@ -1,1 +1,12 @@
-f
+
+- update Ponse
+- update ProDevelop
+- email from Turk
+- update Qualitate
+- play mode (issue121_replay)
+- pull requests
+- 13 may code week NL
+- ICSE —> 2page PONSE
+- TFM description for MITSS
+- ICTOPEN
+- 13 may Code Week (NL)
