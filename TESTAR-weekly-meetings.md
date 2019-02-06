@@ -13,4 +13,4 @@
 - ICTOPEN (19/20 maart Hilversum)
 - 13 may Code Week (NL)
 
-- Recor mode & Issue 146
+- Record mode & Issue 146
