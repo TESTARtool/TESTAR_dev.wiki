@@ -1,12 +1,12 @@
 
-* Updates from companies
-** Ponsse
--- ProDevelop
--- Qualitate
--- Kuveyt Turk (web issues for Govert)
--- Planonsoftware (web issues for Govert)
--- Sqills (Linux?)
--- LG Electronics Russia
+Updates from companies
+- Ponsse
+- ProDevelop
+-Qualitate
+-Kuveyt Turk (web issues for Govert)
+- Planonsoftware (web issues for Govert)
+- Sqills (Linux?)
+- LG Electronics Russia
 
 - pull requests
 - student status
