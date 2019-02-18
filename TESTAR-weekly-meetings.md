@@ -1,6 +1,6 @@
 
-- Updates from companies
--- Ponsse
+* Updates from companies
+** Ponsse
 -- ProDevelop
 -- Qualitate
 -- Kuveyt Turk (web issues for Govert)
