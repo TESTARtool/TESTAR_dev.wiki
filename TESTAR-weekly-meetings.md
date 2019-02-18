@@ -1,16 +1,25 @@
 
-- update Ponse
-- update ProDevelop
-- email from Turk
-- update Qualitate
-- play mode (issue121_replay) -> discuss on refactor week? 13-17 may
+- Updates from companies
+-- Ponsse
+-- ProDevelop
+-- Qualitate
+-- Kuveyt Turk (web issues for Govert)
+-- Planonsoftware (web issues for Govert)
+-- Sqills (Linux?)
+-- LG Electronics Russia
+
 - pull requests
-- 13 may code week NL en TestNet tutorial (15 may)
-- ICSE —> 2page PONSE
+- student status
+- Publications
+-- ICSE —> 2 page Ponsse
+-- Prodevelop?
 - TFM description for MITSS (use state models for action selection)
 
 - test automation day (19/20 june Utrecht)
-- ICTOPEN (19/20 maart Hilversum)
-- 13 may Code Week (NL)
+- ICTOPEN demo (19/20 maart Hilversum)
+- 13-17 May Code Week (NL)
+-- 15 May TestNet tutorial
+-- TESTAR actions (a mess to be refactored)
+-- play mode (issue121_replay) -> discuss on refactor week? 
 
 - Record mode & Issue 146
