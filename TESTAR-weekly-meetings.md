@@ -26,5 +26,5 @@ Event, Demos and trainings
 - 13-17 May Refactoring Code Week (NL)
 - 15 May TestNet tutorial: 1,5 hour.
 - TESTAR actions (a mess to be refactored)
-* play mode (issue121_replay) -> discuss on refactor week? 
-* Record mode & Issue 146
+  * play mode (issue121_replay) -> discuss on refactor week? 
+  * Record mode & Issue 146
