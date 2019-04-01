@@ -13,6 +13,8 @@ Welcome to the TESTAR_dev wiki!
 * HTML report using the new template from Prodevelop
 
 ### Think priority
+* Web Oracles, (think about implementations)
+1-  read HTML resources and check if currently available
 * Issue 139 Refactor View mode + screenshot problems
 * Issue 146 Record mode problems saving actions
 * Qt GUI apps
