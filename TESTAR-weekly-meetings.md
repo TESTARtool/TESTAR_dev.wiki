@@ -13,13 +13,13 @@ Pull requests
 
 Publications
 - ICSE —> 2 page Ponsse
-- Prodevelop?
+- Prodevelop --> CI TESTAR
+- ProDevelop --> Metamodel (email 8th of March)
 - TFM description for MITSS (use state models for action selection)
 - test automation day (19/20 june Utrecht) ?
 
 Demos and trainings
-- ICTOPEN demo (19/20 maart Hilversum)
-- 15 May TestNet tutorial
+- 15 May TestNet tutorial: 1,5 hour.
 - test automation day (19/20 june Utrecht) ?
 
 13-17 May Refactoring Code Week (NL)
