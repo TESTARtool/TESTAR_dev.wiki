@@ -7,20 +7,20 @@ Updates from companies
 - Planonsoftware (web issues for Govert)
 - Sqills (Linux?)
 - LG Electronics Russia
+- Jorryt Dijkstra (ING/Twente)
 
 Pull requests
 - student status
 
 Publications
-- ICSE —> 2 page Ponsse
+- 2 page Ponsse-paper
 - Prodevelop --> CI TESTAR
 - ProDevelop --> Metamodel (email 8th of March)
-- TFM description for MITSS (use state models for action selection)
-- test automation day (19/20 june Utrecht) ?
+
 
 Demos and trainings
 - 15 May TestNet tutorial: 1,5 hour.
-- test automation day (19/20 june Utrecht) ?
+
 
 13-17 May Refactoring Code Week (NL)
 - 15 May TestNet tutorial
