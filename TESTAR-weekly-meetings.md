@@ -4,7 +4,7 @@ Updates from companies
 - ProDevelop
 - Qualitate
 - Kuveyt Turk (web issues for Govert)
-- Planonsoftware (web issues for Govert)
+- Planonsoftware (web issues for Govert)(rene.hegeman@planonsoftware.com)
 - Sqills (Linux?)
 - LG Electronics Russia
 - Jorryt Dijkstra (ING/Twente)
