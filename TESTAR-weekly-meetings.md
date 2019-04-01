@@ -1,13 +1,14 @@
 
 Updates from companies
-- Ponsse
-- ProDevelop
-- Qualitate
-- Kuveyt Turk (web issues for Govert) (oracles for web-applications)
-- Planonsoftware (web issues for Govert)(rene.hegeman@planonsoftware.com)
-- Sqills (Linux?)
-- LG Electronics Russia
-- Jorryt Dijkstra (ING/Twente)
+- Ponsse (Pekka)
+- ProDevelop (Fernando)
+- Kuveyt Turk (oracles for web-applications) (Pekka)
+- Jorryt Dijkstra (ING/Twente) (Pekka/Fernando)
+
+- Planonsoftware (rene.hegeman@planonsoftware.com) (Pekka/Govert)
+- Qualitate (Fernando) (wait for state-model)
+- LG Electronics Russia (Pekka)
+
 
 Pull requests
 - student status
@@ -21,13 +22,9 @@ Publications
 - ProDevelop --> Metamodel (email 8th of March)
 
 
-Demos and trainings
+Event, Demos and trainings
+- 13-17 May Refactoring Code Week (NL)
 - 15 May TestNet tutorial: 1,5 hour.
-
-
-13-17 May Refactoring Code Week (NL)
-- 15 May TestNet tutorial
 - TESTAR actions (a mess to be refactored)
-- play mode (issue121_replay) -> discuss on refactor week? 
-
-- Record mode & Issue 146
+* play mode (issue121_replay) -> discuss on refactor week? 
+* Record mode & Issue 146
