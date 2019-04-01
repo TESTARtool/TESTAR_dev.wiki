@@ -3,7 +3,7 @@ Updates from companies
 - Ponsse
 - ProDevelop
 - Qualitate
-- Kuveyt Turk (web issues for Govert)
+- Kuveyt Turk (web issues for Govert) (oracles for web-applications)
 - Planonsoftware (web issues for Govert)(rene.hegeman@planonsoftware.com)
 - Sqills (Linux?)
 - LG Electronics Russia
