@@ -12,6 +12,9 @@ Updates from companies
 Pull requests
 - student status
 
+CI integration TESTAR on gitLab
+- Student ACG-Cap gemini (will make some more test scenarios)
+
 Publications
 - 2 page Ponsse-paper
 - Prodevelop --> CI TESTAR
