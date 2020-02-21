@@ -3,3 +3,5 @@
 ## ver 2.2.4 (19-Feb-2020)
 * fixing some of the issues with wrong coordinates for actions and screenshots, the cause seems to be Windows display scaling settings
 * providing functions in DefaultProtocol to help defining system specific pre-defined TESTAR behaviour, for example to provide valid input into a login screen: protected boolean waitAndLeftClickWidgetWithMatchingTag(Tag tag, String value, State state, SUT system, int maxNumberOfRetries, double waitBetween) and protected boolean waitLeftClickAndTypeIntoWidgetWithMatchingTag(Tag tag, String value, String textToType, State state, SUT system, int maxNumberOfRetries, double waitBetween)
+* Solve duplicated actions bug
+* Disabled process listener feature in Spy Mode
