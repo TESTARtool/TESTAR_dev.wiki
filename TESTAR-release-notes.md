@@ -1,5 +1,8 @@
 # TESTAR release notes
 
+## ver 2.2.6 (24-Mar-2020)
+* Internal code refactoring
+
 ## ver 2.2.5 (16-Mar-2020)
 * An issue related with webdriver action coordinates and the Windows System Display Scale option, has different behavior in different environments.
 * This release adds a setting option to override the default Display Scale value in case of environment specific requirements.
