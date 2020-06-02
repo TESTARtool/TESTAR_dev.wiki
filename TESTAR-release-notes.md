@@ -1,5 +1,9 @@
 # TESTAR release notes
 
+## ver 2.2.7 (2-June-2020)
+* Fix issue: Update State after beginSequence SUT modifications
+* Add new protocols with Action selection prioritization example
+
 ## ver 2.2.6 (24-Mar-2020)
 * Internal code refactoring
 
