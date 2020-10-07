@@ -3,7 +3,7 @@
 ## ver 2.2.10 (7-Oct-2020)
 * Small bug fixes to state model protocols
 
-## ver 2.2.9 (2-July-2020)
+## ver 2.2.9 (13-July-2020)
 Improvements to WebDriver support:
 * Add Webdriver StateModel Management Tags (settings and GUI level)
 * Refactor and move "settings/webdriver_protocols" generic utility content. Utility webdriver methods like "detectForcedActions", "detectForcedPopupClick", etc... have been moved to "WebdriverProtocol.java".
@@ -27,7 +27,7 @@ Spy Mode Visual Panel will not be created over the y-axis of the screen + Add Re
 Solve issue saving ESC actions (Empty State) in the State Model
 
 
-## ver 2.2.8 (-June-2020)
+## ver 2.2.8 (29-June-2020)
 * Log4j2 implementation
 
 ## ver 2.2.7 (2-June-2020)
