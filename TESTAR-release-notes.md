@@ -4,7 +4,26 @@
 * Small bug fixes to state model protocols
 
 ## ver 2.2.9 (2-July-2020)
-* Improvements to WebDriver support, https://github.com/TESTARtool/TESTAR_dev/pull/231
+* Improvements to WebDriver support:
+** Add Webdriver StateModel Management Tags (settings and GUI level)
+** Refactor and move "settings/webdriver_protocols" generic utility content. Utility webdriver methods like "detectForcedActions", "detectForcedPopupClick", etc... have been moved to "WebdriverProtocol.java".
+** Shadow Web Elements should be detected now
+** Avoid kill process exception with SPY + Webdriver, do not call killTestLaunchedProcesses
+** Improve scrolling actions comparing document body bounds with window bounds
+
+*Create PasteText Action
+** Create "waitLeftClickAndPasteIntoWidget" utility method
+** Update examples: protocol_web_one_drive & protocol_webdriver_parabank
+
+*Gradle compilation tasks (more in Readme)
+** gradle build, only compile at Java level
+** gradle installDist and distZip, copy existing windows.dll, not using VisualStudio Tools
+** gradle windowsDistribution, use VisualStudio Tools to compile a new windows distribution
+
+*Escape Special Strings in Action Desc and HTML report
+*Spy Mode Visual Panel will not be created over the y-axis of the screen + Add Refresh Time setting
+*Solve issue saving ESC actions (Empty State) in the State Model
+
 
 ## ver 2.2.8 (-June-2020)
 * Log4j2 implementation
