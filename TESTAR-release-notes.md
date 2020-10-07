@@ -1,5 +1,14 @@
 # TESTAR release notes
 
+## ver 2.2.10 (7-Oct-2020)
+* Small bug fixes to state model protocols
+
+## ver 2.2.9 (2-July-2020)
+* Improvements to WebDriver support, https://github.com/TESTARtool/TESTAR_dev/pull/231
+
+## ver 2.2.8 (-June-2020)
+* Log4j2 implementation
+
 ## ver 2.2.7 (2-June-2020)
 * Fix issue: Update State after beginSequence SUT modifications
 * Add new protocols with Action selection prioritization example
