@@ -1,7 +1,7 @@
 # TESTAR release notes
 
 ## ver 2.2.10 (7-Oct-2020)
-* Small bug fixes to state model protocols
+* Small bug fixes to state model protocols related to generated HTML reports
 * Config for visualizing the detected and selected actions
 
 ## ver 2.2.9 (13-July-2020)
