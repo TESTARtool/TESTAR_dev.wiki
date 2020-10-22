@@ -1,3 +1,24 @@
+## TESTAR execution using CLI
+All these setting can be added and modified in the specific file ``test.settings`` file or used is we launch TESTAR through CLI
+
+test setting file example:
+
+https://github.com/TESTARtool/TESTAR_dev/blob/master/testar/resources/settings/desktop_generic/test.settings
+
+CLI execution example:
+
+``testar sse=desktop_generic ShowVisualSettingsDialogOnStartup=false Sequences=5 SequenceLength=100 Mode=Generate SUTConnectorValue=" ""C:\Program Files\VideoLAN\VLC\vlc.exe"" " SuspiciousTitles=".[eE]rror.|.[eE]xcep[ct]ion."``
+
+## TESTAR Protocol to execute
+Select a specific protocol to run
+
+``sse=desktop_generic``
+
+## TESTAR GUI Dialog
+Enable or disable TESTAR GUI.
+
+``ShowVisualSettingsDialogOnStartup = true``
+
 ## TESTAR mode
 Set the mode you want TESTAR to start in: Spy, Generate, Replay
 
@@ -146,8 +167,6 @@ Values should be provided as doubles (1.5).
 ``OnlySaveFaultySequences = false``
 
 ``ActionDuration = 0.1``
-
-``ShowVisualSettingsDialogOnStartup = true``
 
 ``ReplayRetryTime = 30.0``
 
