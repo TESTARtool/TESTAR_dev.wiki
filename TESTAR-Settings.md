@@ -22,31 +22,40 @@ Enable or disable TESTAR GUI.
 ``ShowVisualSettingsDialogOnStartup = true``
 
 ## TESTAR mode
-Set the mode you want TESTAR to start in: Spy, Generate, Replay
+Set the mode you want TESTAR to start in: **Spy**, **Generate**, **Replay**
 
 ``Mode = Generate``
 
 ## Connect to the System Under Test (SUT)
 Indicate how you want to connect to the SUT:
 
-SUTCONNECTOR = COMMAND_LINE, SUTConnectorValue property must be a command line that
+1. When SUTConnector is COMMAND_LINE, SUTConnectorValue property must be a command line that
 starts the SUT.
 It should work from a Command Prompt terminal window (e.g. java - jar SUTs/calc.jar ).
 For web applications, follow the next format: web_browser_path SUT_URL.
-
-SUTCONNECTOR = SUT_WINDOW_TITLE, then SUTConnectorValue property must be the title displayed
-in the SUT main window. The SUT must be manually started and closed.
-
-SUTCONNECTOR = SUT_PROCESS_NAME: SUTConnectorValue property must be the process name of the SUT.
-The SUT must be manually started and closed.
 
 ``SUTConnector = COMMAND_LINE``
 
 ``SUTConnectorValue = c:\\windows\\system32\\notepad.exe``
 
+2. When SUTConnector is SUT_WINDOW_TITLE, SUTConnectorValue property must be the title displayed
+in the SUT main window. The SUT must be manually started and closed.
+
+``SUTConnector = SUT_WINDOW_TITLE``
+
+``SUTConnectorValue = Untitled``
+
+3. When SUTConnector is SUT_PROCESS_NAME, SUTConnectorValue property must be the process name of the SUT. The SUT must be manually started and closed.
+
+``SUTConnector = SUT_PROCESS_NAME``
+
+``SUTConnectorValue = notepad.exe``
+
 ## Java Swing applications & Access Bridge Enabled
 Activate the Java Access Bridge in your Windows System:
-		(Control Panel / Ease of Access / Ease of Access Center / Make the computer easier to see)
+
+(Control Panel / Ease of Access / Ease of Access Center / Make the computer easier to see)
+
 Enable the variable Access Bridge Enabled in TESTAR as true
 
 ``AccessBridgeEnabled = true``
@@ -59,9 +68,14 @@ Number of sequences and the length of these sequences
 ``SequenceLength = 100``
 
 ## Oracles based on suspicious titles
-Regular expression
+Regular expression to detect ``sequences suspicioustitle``
 
 ``SuspiciousTitles = .*[eE]rror.*|.*[eE]xcepti[o?]n.*``
+
+## Freeze Oracle
+Maximum time TESTAR will wait for an application to respond before throwing the error ``sequences unresponsive``
+
+``TimeToFreeze = 30.0``
 
 ## Oracles based on Suspicious Outputs detected by Process Listeners
 Requires ProcessListenerEnabled
@@ -95,7 +109,7 @@ these will be added to the protocol_filter.xml file.
 Regular expression. Kill the processes that your SUT can start up
 but that you do not want to test.
 
-``SUTProcesses = iexplorer.exe``
+``ProcessesToKillDuringTest = firefox.exe``
 
 ## Protocolclass
 Indicate the location of the protocol class for your specific SUT, and if you want to compile always the protocol changes before TESTAR execution.
@@ -108,28 +122,45 @@ Indicate the location of the protocol class for your specific SUT, and if you wa
 
 ``StateModelEnabled = true``
 
+The graph database we use to store the State Model
+
 ``DataStore = OrientDB``
 
-``DataStoreType = remote``
+remote mode uses a network connection that allows TESTAR to connect to the database using an IP address.
+plocal mode connects to the database at the file level, reading andwriting directly to disk
+
+``DataStoreType = remote`` || ``DataStoreType = plocal``
+
+IP address to connect if we desired to use remote mode
 
 ``DataStoreServer = localhost``
 
+Path of the directory on which local OrientDB exists
+
+``DataStoreDirectory = C:\\Users\\testar\\Desktop\\orientdb-3.0.34\\databases ``
+
+The name of the desired database on which we want to store the State Model. OrientDB allow us to create multiple databases in the same server.
+
 ``DataStoreDB = testar``
+
+User and password credential to authenticate TESTAR
 
 ``DataStoreUser = testar``
 
 ``DataStorePassword = testar``
 
+Indicate how TESTAR should store the model objects in the database (instant, delayed, hybrid, none)
+
 ``DataStoreMode = instant``
 
 ## State identifier attributes
-Specify the widget attributes that you wish to use in constructing
-the widget and state hash strings. Use a comma separated list.
+Specify the widget attributes that you wish to use in constructing the widget and state hash strings. Use a comma separated list.
 
 ``AbstractStateAttributes = WidgetControlType``
 
 ## Override display scale
 Overrides the displayscale obtained from the system. 
+
 Can solve problems when the mouse clicks are not aligned with 
 the elements on the screen. This can easily be detected when
 running the spy mode. For example hover over a text element and
@@ -140,59 +171,47 @@ Values should be provided as doubles (1.5).
 
 ``OverrideWebDriverDisplayScale = 1.0``
 
-## Other more advanced settings
-
-``ProcessesToKillDuringTest =``
+## Cutomize TESTAR output folders
 
 ``OutputDir = ./output``
 
-``PathToReplaySequence = ./output/temp``
-
 ``TempDir = ./output/temp``
 
-``UseRecordedActionDurationAndWaitTimeDuringReplay = false``
+## Replay sequence file
+Select the desired testar sequence file to be used by Replay Mode
+
+``PathToReplaySequence = ./output/temp``
+
+## Force the SUT to foreground
+Force the SUT to be in the foreground of the Desktop. If the SUT is no longer in the foreground, TESTAR will try to use Windows API or ALT+TAB for this purpose
 
 ``ForceForeground = true``
 
-``LogLevel = 1``
-
-``ExecuteActions = true``
-
-``FaultThreshold = 0.000000001``
-
-``DrawWidgetUnderCursor = true``
-
-``MyClassPath = ./settings``
-
-``OnlySaveFaultySequences = false``
+## Action time
+Customize the Action time in seconds at which an UI action is performed, also the time to wait after executing it
 
 ``ActionDuration = 0.1``
 
-``ReplayRetryTime = 30.0``
+``TimeToWaitAfterAction = 0.1``
 
-``Delete =``
+## Max Sequence time
+Maximum time TESTAR can take to generate a sequence
 
 ``MaxTime = 3.1536E7``
 
-``ShowSettingsAfterTest = true``
-
-``TimeToWaitAfterAction = 0.1``
-
-``StartupTime = 10.0``
-
-``DrawWidgetInfo = false``
-
-``TimeToFreeze = 30.0``
-
-``StopGenerationOnFault = true``
-
-``CopyFromTo =``
+## Activate Visualization feature
 
 ``VisualizeActions = false``
 
 ``VisualizeSelectedAction = true``
 
-``TestGenerator = random``
+## Max Start SUT time
+Maximum time TESTAR will wait for an application to start, after that time an exception will be thrown.
+
+``StartupTime = 10.0``
+
+## QLearning
+QLearning values to be used in the ``desktop_qlearning`` protocol
 
 ``MaxReward = 9999999``
 
