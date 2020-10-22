@@ -1,4 +1,4 @@
-### TESTAR mode
+## TESTAR mode
 Set the mode you want TESTAR to start in: Spy, Generate, Replay
 
 ``Mode = Spy``
@@ -84,13 +84,21 @@ Indicate the location of the protocol class for your specific SUT.
 ``ProtocolClass = web_generic/Protocol_web_generic``
 
 ## State model inference settings
+
 ``StateModelEnabled = true``
+
 ``DataStore = OrientDB``
+
 ``DataStoreType = remote``
+
 ``DataStoreServer = localhost``
+
 ``DataStoreDB = testar``
+
 ``DataStoreUser = testar``
+
 ``DataStorePassword = testar``
+
 ``DataStoreMode = instant``
 
 ## State identifier attributes
