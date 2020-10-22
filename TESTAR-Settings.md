@@ -1,25 +1,26 @@
 ### TESTAR mode
 Set the mode you want TESTAR to start in: Spy, Generate, Replay
-``Mode = Spy``
 
-#################################################################
-# Connect to the System Under Test (SUT)
-#
-# Indicate how you want to connect to the SUT:
-#
-# SUTCONNECTOR = COMMAND_LINE, SUTConnectorValue property must be a command line that
-# starts the SUT.
-# It should work from a Command Prompt terminal window (e.g. java - jar SUTs/calc.jar ).
-# For web applications, follow the next format: web_browser_path SUT_URL.
-#
-# SUTCONNECTOR = SUT_WINDOW_TITLE, then SUTConnectorValue property must be the title displayed
-# in the SUT main window. The SUT must be manually started and closed.
-#
-# SUTCONNECTOR = SUT_PROCESS_NAME: SUTConnectorValue property must be the process name of the SUT.
-# The SUT must be manually started and closed.
-#################################################################
-SUTConnector = COMMAND_LINE
-SUTConnectorValue = "C:\\Program Files\\Internet Explorer\\iexplore.exe" "https://www.google.com/"
+``Mode = Spy``
+``Mode = Generate``
+``Mode = Replay``
+
+## Connect to the System Under Test (SUT)
+Indicate how you want to connect to the SUT:
+
+SUTCONNECTOR = COMMAND_LINE, SUTConnectorValue property must be a command line that
+starts the SUT.
+It should work from a Command Prompt terminal window (e.g. java - jar SUTs/calc.jar ).
+For web applications, follow the next format: web_browser_path SUT_URL.
+
+SUTCONNECTOR = SUT_WINDOW_TITLE, then SUTConnectorValue property must be the title displayed
+in the SUT main window. The SUT must be manually started and closed.
+
+SUTCONNECTOR = SUT_PROCESS_NAME: SUTConnectorValue property must be the process name of the SUT.
+The SUT must be manually started and closed.
+
+``SUTConnector = COMMAND_LINE``
+``SUTConnectorValue = c:\\windows\\system32\\notepad.exe``
 
 #################################################################
 # Sequences
