@@ -1,5 +1,5 @@
 ## TESTAR execution using CLI
-All these setting can be added and modified in the specific file ``test.settings`` file or used if we launch TESTAR through CLI
+All these settings can be added and modified in the specific file ``test.settings`` file or used if we launch TESTAR through CLI
 
 ``test.setting`` file example:
 
@@ -9,7 +9,7 @@ CLI execution example:
 
 ``testar sse=desktop_generic ShowVisualSettingsDialogOnStartup=false Sequences=5 SequenceLength=100 Mode=Generate SUTConnectorValue=" ""C:\Program Files\VideoLAN\VLC\vlc.exe"" " SuspiciousTitles=".[eE]rror.|.[eE]xcep[ct]ion."``
 
-``IMPORTANT`` Inside setting file we use space as ident to declare the values ``Mode = Generate`` , but with CLI mode we need to declare the values without space ``Mode=Generate``
+**IMPORTANT** Inside setting file we use space as ident to declare the values ``Mode = Generate`` , but with CLI mode we need to declare the values without space ``Mode=Generate``
 
 ## TESTAR Protocol to execute
 Select a specific protocol to run
@@ -29,30 +29,31 @@ Set the mode you want TESTAR to start in: **Spy**, **Generate**, **Replay**
 ## Connect to the System Under Test (SUT)
 Indicate how you want to connect to the SUT:
 
-1. When SUTConnector is COMMAND_LINE, SUTConnectorValue property must be a command line that
-starts the SUT.
+1. When **SUTConnector** is **COMMAND_LINE** then **SUTConnectorValue** property must be a command line that starts the SUT.
+
 It should work from a Command Prompt terminal window (e.g. java - jar SUTs/calc.jar ).
+
 For web applications, follow the next format: web_browser_path SUT_URL.
 
 ``SUTConnector = COMMAND_LINE``
 
 ``SUTConnectorValue = c:\\windows\\system32\\notepad.exe``
 
-2. When SUTConnector is SUT_WINDOW_TITLE, SUTConnectorValue property must be the title displayed
+2. When **SUTConnector** is **SUT_WINDOW_TITLE** the **SUTConnectorValue** property must be the title displayed
 in the SUT main window. The SUT must be manually started and closed.
 
 ``SUTConnector = SUT_WINDOW_TITLE``
 
 ``SUTConnectorValue = Untitled``
 
-3. When SUTConnector is SUT_PROCESS_NAME, SUTConnectorValue property must be the process name of the SUT. The SUT must be manually started and closed.
+3. When **SUTConnector** is **SUT_PROCESS_NAME** then **SUTConnectorValue** property must be the process name of the SUT. The SUT must be manually started and closed.
 
 ``SUTConnector = SUT_PROCESS_NAME``
 
 ``SUTConnectorValue = notepad.exe``
 
-## Java Swing applications & Access Bridge Enabled
-Activate the Java Access Bridge in your Windows System:
+## Java Swing & Access Bridge
+Activate the Java Access Bridge in your Windows System in order to test Java Swing applications
 
 (Control Panel / Ease of Access / Ease of Access Center / Make the computer easier to see)
 
@@ -68,18 +69,17 @@ Number of sequences and the length of these sequences
 ``SequenceLength = 100``
 
 ## Oracles based on suspicious titles
-Regular expression to detect ``sequences suspicioustitle``
+Regular expression to detect **sequences suspicioustitle**
 
 ``SuspiciousTitles = .*[eE]rror.*|.*[eE]xcepti[o?]n.*``
 
 ## Freeze Oracle
-Maximum time TESTAR will wait for an application to respond before throwing the error ``sequences unresponsive``
+Maximum time TESTAR will wait for an application to respond before throwing the error **sequences unresponsive**
 
 ``TimeToFreeze = 30.0``
 
 ## Oracles based on Suspicious Outputs detected by Process Listeners
-Requires ProcessListenerEnabled
-(Only available for desktop applications through COMMAND_LINE)
+Requires ProcessListenerEnabled (**Only** available for desktop applications through **COMMAND_LINE**)
 
 Regular expression SuspiciousProcessOutput contains the specification
 of what is considered to be suspicious output.
@@ -90,11 +90,11 @@ of what is considered to be suspicious output.
 
 ## Process Logs
 Requires ProcessListenerEnabled
-(Only available for desktop applications through COMMAND_LINE)
+(**Only** available for desktop applications through **COMMAND_LINE**)
 
 Allow TESTAR to store execution logs coming from the processes.
 You can use the regular expression ProcessLogs below to filter 
-the logs. Use .*.* if you want to store all the outputs of the 
+the logs. Use ``.*.*`` if you want to store all the outputs of the 
 process.
 
 ``ProcessLogs = .*.*``
@@ -112,7 +112,7 @@ but that you do not want to test.
 ``ProcessesToKillDuringTest = firefox.exe``
 
 ## Protocolclass
-Indicate the location of the protocol class for your specific SUT, and if you want to compile always the protocol changes before TESTAR execution.
+Indicate the location of the protocol class for your specific SUT, and if you want to always compile the Java protocol file before TESTAR starts is execution.
 
 ``ProtocolClass = web_generic/Protocol_web_generic``
 
@@ -120,24 +120,27 @@ Indicate the location of the protocol class for your specific SUT, and if you wa
 
 ## State model inference settings
 
+Enable or disable this feature
+
 ``StateModelEnabled = true``
 
 The graph database we use to store the State Model
 
 ``DataStore = OrientDB``
 
-remote mode uses a network connection that allows TESTAR to connect to the database using an IP address.
-plocal mode connects to the database at the file level, reading andwriting directly to disk
+**remote** mode uses a network connection that allows TESTAR to connect to the database using an IP address.
+
+**plocal** mode connects to the database at the file level, reading andwriting directly to disk
 
 ``DataStoreType = remote`` || ``DataStoreType = plocal``
 
-IP address to connect if we desired to use remote mode
+IP address to connect if we desired to use **remote** mode
 
 ``DataStoreServer = localhost``
 
-Path of the directory on which local OrientDB exists
+Path of the directory on which local OrientDB exists, if we use **plocal** mode
 
-``DataStoreDirectory = C:\\Users\\testar\\Desktop\\orientdb-3.0.34\\databases ``
+``DataStoreDirectory = C:\\Users\\testar\\Desktop\\orientdb-3.0.34\\databases``
 
 The name of the desired database on which we want to store the State Model. OrientDB allow us to create multiple databases in the same server.
 
@@ -149,7 +152,7 @@ User and password credential to authenticate TESTAR
 
 ``DataStorePassword = testar``
 
-Indicate how TESTAR should store the model objects in the database (instant, delayed, hybrid, none)
+Indicate how TESTAR should store the model objects in the database (**instant**, **delayed**, **hybrid**, **none**)
 
 ``DataStoreMode = instant``
 
@@ -211,7 +214,7 @@ Maximum time TESTAR will wait for an application to start, after that time an ex
 ``StartupTime = 10.0``
 
 ## QLearning
-QLearning values to be used in the ``desktop_qlearning`` protocol
+QLearning values to be used in the **desktop_qlearning** protocol
 
 ``MaxReward = 9999999``
 
