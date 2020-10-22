@@ -2,7 +2,9 @@
 Set the mode you want TESTAR to start in: Spy, Generate, Replay
 
 ``Mode = Spy``
+
 ``Mode = Generate``
+
 ``Mode = Replay``
 
 ## Connect to the System Under Test (SUT)
@@ -20,116 +22,151 @@ SUTCONNECTOR = SUT_PROCESS_NAME: SUTConnectorValue property must be the process 
 The SUT must be manually started and closed.
 
 ``SUTConnector = COMMAND_LINE``
+
 ``SUTConnectorValue = c:\\windows\\system32\\notepad.exe``
 
-#################################################################
-# Sequences
-#
-# Number of sequences and the length of these sequences
-#################################################################
+## Java Swing applications & Access Bridge Enabled
+Activate the Java Access Bridge in your Windows System:
+		(Control Panel / Ease of Access / Ease of Access Center / Make the computer easier to see)
+Enable the variable Access Bridge Enabled in TESTAR as true
 
-Sequences = 1
-SequenceLength = 100
+``AccessBridgeEnabled = true``
 
-#################################################################
-# Oracles based on suspicious titles
-#
-# Regular expression
-#################################################################
+## Sequences
+Number of sequences and the length of these sequences
 
-SuspiciousTitles = .*[eE]rror.*|.*[eE]xcepti[o?]n.*
+``Sequences = 1``
 
-#################################################################
-# Oracles based on Suspicious Outputs detected by Process Listeners
-#
-# Requires ProcessListenerEnabled
-# (Only available for desktop applications through COMMAND_LINE)
-#
-# Regular expression SuspiciousProcessOutput contains the specification
-# of what is considered to be suspicious output.
-#################################################################
+``SequenceLength = 100``
 
-ProcessListenerEnabled = false
-SuspiciousProcessOutput = .*[eE]rror.*|.*[eE]xcep[ct]i[o?]n.*
+## Oracles based on suspicious titles
+Regular expression
 
-#################################################################
-# Process Logs
-#
-# Requires ProcessListenerEnabled
-# (Only available for desktop applications through COMMAND_LINE)
-#
-# Allow TESTAR to store execution logs coming from the processes.
-# You can use the regular expression ProcessLogs below to filter 
-# the logs. Use .*.* if you want to store all the outputs of the 
-# process.
-#################################################################
+``SuspiciousTitles = .*[eE]rror.*|.*[eE]xcepti[o?]n.*``
 
-ProcessLogs = .*.*
+## Oracles based on Suspicious Outputs detected by Process Listeners
+Requires ProcessListenerEnabled
+(Only available for desktop applications through COMMAND_LINE)
 
-#################################################################
-# Actionfilter
-#
-# Regular expression. More filters can be added in Spy mode,
-# these will be added to the protocol_filter.xml file.
-#################################################################
+Regular expression SuspiciousProcessOutput contains the specification
+of what is considered to be suspicious output.
 
-ClickFilter = .*[sS]ave.*|.*[gG]uardar.*|.*[fF]ormat.*|.*[fF]ormatear.*|.*[pP]rint.*|.*[iI]mprimir.*|.*[eE]mail.*|.*[fF]ile.*|.*[aA]rchivo.*|.*[mM]inimize.*|.*[mM]inimizar.*|.*[dD]isconnect.*|.*[dD]esconectar.*
+``ProcessListenerEnabled = false``
 
-#################################################################
-# Processfilter
-#
-# Regular expression. Kill the processes that your SUT can start up
-# but that you do not want to test.
-#################################################################
+``SuspiciousProcessOutput = .*[eE]rror.*|.*[eE]xcep[ct]i[o?]n.*``
 
-SUTProcesses =
+## Process Logs
+Requires ProcessListenerEnabled
+(Only available for desktop applications through COMMAND_LINE)
 
-#################################################################
-# Protocolclass
-#
-# Indicate the location of the protocol class for your specific SUT.
-#################################################################
+Allow TESTAR to store execution logs coming from the processes.
+You can use the regular expression ProcessLogs below to filter 
+the logs. Use .*.* if you want to store all the outputs of the 
+process.
 
-ProtocolClass = web_generic/Protocol_web_generic
+``ProcessLogs = .*.*``
 
-#################################################################
-# State identifier attributes
-#
-# Specify the widget attributes that you wish to use in constructing
-# the widget and state hash strings. Use a comma separated list.
-#################################################################
-AbstractStateAttributes = WidgetControlType
+## Actionfilter
+Regular expression. More filters can be added in Spy mode,
+these will be added to the protocol_filter.xml file.
 
-#################################################################
-# Other more advanced settings
-#################################################################
+``ClickFilter = .*[sS]ave.*|.*[gG]uardar.*|.*[fF]ormat.*|.*[fF]ormatear.*|.*[pP]rint.*|.*[iI]mprimir.*|.*[eE]mail.*|.*[fF]ile.*|.*[aA]rchivo.*|.*[mM]inimize.*|.*[mM]inimizar.*|.*[dD]isconnect.*|.*[dD]esconectar.*``
 
-ProcessesToKillDuringTest =
-OutputDir = ./output
-PathToReplaySequence = ./output/temp
-TempDir = ./output/temp
-UseRecordedActionDurationAndWaitTimeDuringReplay = false
-ForceForeground = true
-LogLevel = 1
-ExecuteActions = true
-FaultThreshold = 0.000000001
-DrawWidgetUnderCursor = true
-MyClassPath = ./settings
-OnlySaveFaultySequences = false
-ActionDuration = 0.1
-ShowVisualSettingsDialogOnStartup = true
-ReplayRetryTime = 30.0
-Delete =
-MaxTime = 3.1536E7
-ShowSettingsAfterTest = true
-TimeToWaitAfterAction = 0.1
-StartupTime = 10.0
-DrawWidgetInfo = false
-TimeToFreeze = 30.0
-StopGenerationOnFault = true
-CopyFromTo =
-VisualizeActions = false
-VisualizeSelectedAction = true
-TestGenerator = random
-MaxReward = 9999999
-Discount = .95
+##  Processfilter
+Regular expression. Kill the processes that your SUT can start up
+but that you do not want to test.
+
+``SUTProcesses = iexplorer.exe``
+
+## Protocolclass
+Indicate the location of the protocol class for your specific SUT.
+
+``ProtocolClass = web_generic/Protocol_web_generic``
+
+## State model inference settings
+``StateModelEnabled = true``
+``DataStore = OrientDB``
+``DataStoreType = remote``
+``DataStoreServer = localhost``
+``DataStoreDB = testar``
+``DataStoreUser = testar``
+``DataStorePassword = testar``
+``DataStoreMode = instant``
+
+## State identifier attributes
+Specify the widget attributes that you wish to use in constructing
+the widget and state hash strings. Use a comma separated list.
+
+``AbstractStateAttributes = WidgetControlType``
+
+## Override display scale
+Overrides the displayscale obtained from the system. 
+Can solve problems when the mouse clicks are not aligned with 
+the elements on the screen. This can easily be detected when
+running the spy mode. For example hover over a text element and
+the popup window should appear with information about the 
+element, if the popup window is not shown or when the mouse is
+located somewhere else you can try to override the displayscale
+Values should be provided as doubles (1.5). 
+
+``OverrideWebDriverDisplayScale = 1.0``
+
+## Other more advanced settings
+
+``ProcessesToKillDuringTest =``
+
+``OutputDir = ./output``
+
+``PathToReplaySequence = ./output/temp``
+
+``TempDir = ./output/temp``
+
+``UseRecordedActionDurationAndWaitTimeDuringReplay = false``
+
+``ForceForeground = true``
+
+``LogLevel = 1``
+
+``ExecuteActions = true``
+
+``FaultThreshold = 0.000000001``
+
+``DrawWidgetUnderCursor = true``
+
+``MyClassPath = ./settings``
+
+``OnlySaveFaultySequences = false``
+
+``ActionDuration = 0.1``
+
+``ShowVisualSettingsDialogOnStartup = true``
+
+``ReplayRetryTime = 30.0``
+
+``Delete =``
+
+``MaxTime = 3.1536E7``
+
+``ShowSettingsAfterTest = true``
+
+``TimeToWaitAfterAction = 0.1``
+
+``StartupTime = 10.0``
+
+``DrawWidgetInfo = false``
+
+``TimeToFreeze = 30.0``
+
+``StopGenerationOnFault = true``
+
+``CopyFromTo =``
+
+``VisualizeActions = false``
+
+``VisualizeSelectedAction = true``
+
+``TestGenerator = random``
+
+``MaxReward = 9999999``
+
+``Discount = .95``
