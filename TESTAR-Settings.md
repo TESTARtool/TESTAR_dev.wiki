@@ -1,7 +1,7 @@
 ## TESTAR execution using CLI
 All these setting can be added and modified in the specific file ``test.settings`` file or used is we launch TESTAR through CLI
 
-test setting file example:
+``test.setting`` file example:
 
 https://github.com/TESTARtool/TESTAR_dev/blob/master/testar/resources/settings/desktop_generic/test.settings
 
