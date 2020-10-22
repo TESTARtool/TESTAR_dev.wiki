@@ -1,5 +1,5 @@
 ## TESTAR execution using CLI
-All these setting can be added and modified in the specific file ``test.settings`` file or used is we launch TESTAR through CLI
+All these setting can be added and modified in the specific file ``test.settings`` file or used if we launch TESTAR through CLI
 
 ``test.setting`` file example:
 
