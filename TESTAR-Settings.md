@@ -156,6 +156,28 @@ Indicate how TESTAR should store the model objects in the database (**instant**,
 
 ``DataStoreMode = instant``
 
+Name and version to identify the SUT. This is an important parameter for the State Model because it will determine if we connect with an existing model or if we create a new one
+
+``ApplicationName = Notepad``
+
+``ApplicationVersion = 1``
+
+State Model offer an Action Selection mechanism to explore the SUT using random or unvisited actions. This will also need the correct implementation of the ``protected Action selectAction(State state, Set<Action> actions)`` method in the Java protocols:
+
+https://github.com/TESTARtool/TESTAR_dev/blob/master/testar/resources/settings/desktop_generic_statemodel/Protocol_desktop_generic_statemodel.java
+
+``ActionSelectionAlgorithm = unvisited``
+
+Save all widget tree information in the graph database every time TESTAR discovers a new Concrete State.
+
+**WARNING** This feature needs extra time and memory in the runtime execution.
+
+``StateModelStoreWidgets = false``
+
+Delete all existing State Models from the selected database before creating a new one.
+
+``ResetDataStore = true``
+
 ## State identifier attributes
 Specify the widget attributes that you wish to use in constructing the widget and state hash strings. Use a comma separated list.
 
