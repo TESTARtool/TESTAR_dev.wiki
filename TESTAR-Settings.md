@@ -9,6 +9,8 @@ CLI execution example:
 
 ``testar sse=desktop_generic ShowVisualSettingsDialogOnStartup=false Sequences=5 SequenceLength=100 Mode=Generate SUTConnectorValue=" ""C:\Program Files\VideoLAN\VLC\vlc.exe"" " SuspiciousTitles=".[eE]rror.|.[eE]xcep[ct]ion."``
 
+``IMPORTANT`` Inside setting file we use space as ident to declare the values ``Mode = Generate`` , but with CLI mode we need to declare the values without space ``Mode=Generate``
+
 ## TESTAR Protocol to execute
 Select a specific protocol to run
 
@@ -22,11 +24,7 @@ Enable or disable TESTAR GUI.
 ## TESTAR mode
 Set the mode you want TESTAR to start in: Spy, Generate, Replay
 
-``Mode = Spy``
-
 ``Mode = Generate``
-
-``Mode = Replay``
 
 ## Connect to the System Under Test (SUT)
 Indicate how you want to connect to the SUT:
@@ -100,9 +98,11 @@ but that you do not want to test.
 ``SUTProcesses = iexplorer.exe``
 
 ## Protocolclass
-Indicate the location of the protocol class for your specific SUT.
+Indicate the location of the protocol class for your specific SUT, and if you want to compile always the protocol changes before TESTAR execution.
 
 ``ProtocolClass = web_generic/Protocol_web_generic``
+
+``AlwaysCompile = true``
 
 ## State model inference settings
 
