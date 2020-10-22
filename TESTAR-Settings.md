@@ -1,10 +1,6 @@
-#################################################################
-# TESTAR mode
-#
-# Set the mode you want TESTAR to start in: Spy, Generate, Replay
-#################################################################
-
-Mode = Spy
+### TESTAR mode
+Set the mode you want TESTAR to start in: Spy, Generate, Replay
+``Mode = Spy``
 
 #################################################################
 # Connect to the System Under Test (SUT)
