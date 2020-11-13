@@ -1,5 +1,22 @@
 # TESTAR release notes
 
+## ver 2.2.11 (27-Oct-2020)
+General improvements:
+* Remove old graphdb settings
+* Update Readme with the new State Model information
+* Solve issue #239 , launch AlwaysCompile feature before initializing the protocol
+* Update copyright and solve warnings
+* Verify TESTAR initial directory to print a warning message (Main)
+
+Webdriver improvements:
+* Make activate tab configurable to offer a solution to the issue #235
+* Change webdriver widget and actions Desc Tag (if one Tag value is empty check other one). Try to avoid Actions Description with empty content.
+* Automatically add Initial domain to domainsAllowed List if didnt exists.
+* Move and clean generic webdriver configuration (addWdDriverOS, WdProtocolUtil, ensureDomainsAllowed)
+* Allow the possibility of disable chrome web security to detect elements inside iframes from external cross origin
+* If Webdriver selectAction detects an empty state, force back history and print a warning message
+* Added Is not running verdict if selenium chromedriver stops respond
+
 ## ver 2.2.10 (7-Oct-2020)
 * Small bug fixes to state model protocols related to generated HTML reports
 * Config for visualizing the detected and selected actions
