@@ -1,5 +1,10 @@
 # TESTAR release notes
 
+## ver 2.2.12 (26-Nov-2020)
+* Internal code refactoring
+* Added gradle workflow tasks
+* Allow TESTAR to run in Windows environments even if they are not Windows 7 or 10 (Windows Server 2016 & 2019 works with default windows.dll). An output message is printed to inform the user.
+
 ## ver 2.2.11 (27-Oct-2020)
 General improvements:
 * Remove old graphdb settings
