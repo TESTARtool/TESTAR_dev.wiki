@@ -1,5 +1,9 @@
 # TESTAR release notes
 
+## ver 2.2.13 (22-Dec-2020)
+* New feature to visualize filtered actions as gray dots or gray text
+* Rename old web generic protocols (Win API + IExplorer)
+
 ## ver 2.2.12 (26-Nov-2020)
 * Internal code refactoring
 * Added gradle workflow tasks
