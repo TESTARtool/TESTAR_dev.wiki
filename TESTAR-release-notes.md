@@ -1,5 +1,12 @@
 # TESTAR release notes
 
+## ver 2.2.14 (19-Feb-2020)
+* Add WebDriver settings to allow users to customize some features (ClickableClasses, DeniedExtensions, DomainsAllowed, FollowLinks, BrowserFullScreen, SwitchNewTabs) using the cmd or without recompile the protocol
+* Add 5 "wildcard" string settings to offer some flexibility for some features as login
+* Fix minor bug
+* Add webdriver workflow tasks
+
+
 ## ver 2.2.13 (22-Dec-2020)
 * New feature to visualize filtered actions as gray dots or gray text
 * Rename old web generic protocols (Win API + IExplorer)
