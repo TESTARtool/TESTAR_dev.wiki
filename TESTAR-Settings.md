@@ -7,7 +7,7 @@ https://github.com/TESTARtool/TESTAR_dev/blob/master/testar/resources/settings/d
 
 CLI execution example:
 
-``testar sse=desktop_generic ShowVisualSettingsDialogOnStartup=false Sequences=5 SequenceLength=100 Mode=Generate SUTConnectorValue=" ""C:\Program Files\VideoLAN\VLC\vlc.exe"" " SuspiciousTitles=".[eE]rror.|.[eE]xcep[ct]ion."``
+``testar sse=desktop_generic ShowVisualSettingsDialogOnStartup=false Sequences=5 SequenceLength=100 Mode=Generate SUTConnectorValue=" ""C:\\Windows\\notepad.exe"" " SuspiciousTitles=".[eE]rror.|.[eE]xcep[ct]ion."``
 
 **IMPORTANT** Inside setting file we use space as ident to declare the values ``Mode = Generate`` , but with CLI mode we need to declare the values without space ``Mode=Generate``
 
