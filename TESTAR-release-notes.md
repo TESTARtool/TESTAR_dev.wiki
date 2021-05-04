@@ -1,5 +1,16 @@
 # TESTAR release notes
 
+## ver 2.2.17 (3-May-2021)
+* Added a new setting to detect suspicious titles on multiple tags
+* TagsForSuspiciousOracle
+
+## ver 2.2.16 (27-April-2021)
+* Added a setting to filter multiple tags
+* TagsToFilter
+
+## ver 2.2.15 (13-April-2021)
+* Extended XML setting framework
+
 ## ver 2.2.14 (19-Feb-2020)
 * Add WebDriver settings to allow users to customize some features (ClickableClasses, DeniedExtensions, DomainsAllowed, FollowLinks, BrowserFullScreen, SwitchNewTabs) using the cmd or without recompile the protocol
 * Add 5 "wildcard" string settings to offer some flexibility for some features as login
