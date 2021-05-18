@@ -40,20 +40,30 @@ Example `C:\Users\testar\Desktop\TESTAR_dev`
 
 <img width="692" alt="docker_makeAndRun" src="https://user-images.githubusercontent.com/32359126/118701584-297f5700-b814-11eb-9b95-8c41c54515fb.PNG">
 
+### Customize your protocol and settings in the mounted directory
+
+TODO
+
 ### How to build and execute the Docker container
 
-To build the Docker container we use the `TESTAR_dev\makeAndRunDocker.bat` file, we can open command line or powershell console and execute it `makeAndRunDocker.bat`
+To build the Docker container we use the `TESTAR_dev\makeAndRunDocker.bat` file, we can open command line or powershell console and execute it.
 
 This gradle task will compile TESTAR and create a testar.tar distribution <br />
 `call gradlew distTar`
 
-This is the Docker build instruction that will invoke the `TESTAR_dev\Dockerfile` file to build an image with the specific tag name `aslomp/testar:latest` <br />
+This is the Docker build instruction that will invoke the `TESTAR_dev\Dockerfile` file to build an image with the specific tag name aslomp/testar:latest 
+
 `docker build -t aslomp/testar:latest .`
 
-Finally, after the `Dockerfile` execution, we will run a Docker container using the mounted directories <br />
+Finally, after the `Dockerfile` execution, we will run a Docker container using the mounted directories
+
 `docker run -d --mount type=bind,source="c:\testardock\output",target=/testar/bin/output --mount type=bind,source="C:\testardock\settings",target=/testar/bin/settings --mount type=bind,source="C:\Users\testar\Desktop\TESTAR_dev",target=/mnt aslomp/testar:latest`
 
-#### TESTAR Dockerfile content
+<img width="748" alt="launch_makeandrun" src="https://user-images.githubusercontent.com/32359126/118704723-ba0b6680-b817-11eb-8855-79a61c7347cf.PNG">
+
+<img width="961" alt="after_build" src="https://user-images.githubusercontent.com/32359126/118704835-d14a5400-b817-11eb-8b38-641dbdf7db40.png">
+
+#### Overview of TESTAR Dockerfile
 
 Download the chrome docker image we need to execute TESTAT with chromedriver <br />
 `FROM selenium/standalone-chrome`
@@ -88,7 +98,7 @@ Add executable permissions to the runImage script <br />
 Add a command line instruction to execute runImage script. This will execute this script if the docker container it is executed without specific commands <br />
 `CMD [ "sh", "/runImage"]`
 
-#### runImage script
+#### Overview of runImage script
 Previous Dockerfile will create the docker container and `TESTAR_dev\runImage` will execute TESTAR software inside the docker container.
 
 Declare we want to use default /bin/sh unix shell <br />
