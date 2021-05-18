@@ -40,80 +40,68 @@ Example `C:\Users\testar\Desktop\TESTAR_dev`
 
 <img width="692" alt="docker_makeAndRun" src="https://user-images.githubusercontent.com/32359126/118701584-297f5700-b814-11eb-9b95-8c41c54515fb.PNG">
 
-### Build the docker container
+### How to build and execute the Docker container
 
-Open a command line inside `TESTAR_dev` and execute:
+To build the Docker container we use the `TESTAR_dev\makeAndRunDocker.bat` file, we can open command line or powershell console and execute it `makeAndRunDocker.bat`
 
-- `makeAndRunDocker.bat`
+This gradle task will compile TESTAR and create a testar.tar distribution <br />
+`call gradlew distTar`
 
-`call gradlew distTar` : This will compile TESTAR and create a testar tar distribution
+This is the Docker build instruction that will invoke the `TESTAR_dev\Dockerfile` file to build an image with the specific tag name `aslomp/testar:latest` <br />
+`docker build -t aslomp/testar:latest .`
 
-`docker build -t aslomp/testar:latest .` : This will invoke the `TESTAR_dev\Dockerfile` file to build an image with the specific tag name `aslomp/testar:latest`
+Finally, after the `Dockerfile` execution, we will run a Docker container using the mounted directories <br />
+`docker run -d --mount type=bind,source="c:\testardock\output",target=/testar/bin/output --mount type=bind,source="C:\testardock\settings",target=/testar/bin/settings --mount type=bind,source="C:\Users\testar\Desktop\TESTAR_dev",target=/mnt aslomp/testar:latest`
 
 #### TESTAR Dockerfile content
 
-Download the chrome docker image we need to execute TESTAT with chromedriver
-
+Download the chrome docker image we need to execute TESTAT with chromedriver <br />
 `FROM selenium/standalone-chrome`
 
-Become superuser to have permissions
-
+Become superuser to have permissions <br />
 `USER root`
 
-Update the docker environment and install openjdk-14 TESTAR requirement
-
+Update the docker environment and install openjdk-14 TESTAR requirement <br />
 `RUN apt-get -o Acquire::Check-Valid-Until=false -o Acquire::Check-Date=false update && apt-get install -y openjdk-14-jdk`
 
-Install required x11 library to interact with the X-GUI
-
+Install required x11 library to interact with the X-GUI <br />
 `RUN apt-get install -y libxkbcommon-x11-0`
 
-Add previous .tar distribution to this docker container
-
+Add previous .tar distribution to this docker container <br />
 `ADD testar/target/distributions/testar.tar .`
 
-Set the Java Home directory in our docker container environment
-
+Set the Java Home directory in our docker container environment <br />
 `ENV JAVA_HOME "/usr/lib/jvm/java-14-openjdk-amd64"`
 
-Set the display in our docker container environment, to know how to communicate with the GUI
-
+Set the display in our docker container environment, to know how to communicate with the GUI <br />
 `ENV DISPLAY=":99.0"`
 
-Copy the "TESTAR_dev\runImage" script inside the docker container, because is the one we use to launch TESTAR
-
+Copy the "TESTAR_dev\runImage" script inside the docker container, because is the one we use to launch TESTAR <br />
 `COPY runImage /runImage`
 
-Copy "TESTAR_dev\README.Docker" informative instructions
-
+Copy "TESTAR_dev\README.Docker" informative instructions <br />
 `COPY README.Docker /README.Docker`
 
-Add executable permissions to the runImage script
-
+Add executable permissions to the runImage script <br />
 `RUN chmod 777 /runImage`
 
-Add a command line instruction to execute runImage script. This will execute this script if the docker container it is executed without specific commands
-
+Add a command line instruction to execute runImage script. This will execute this script if the docker container it is executed without specific commands <br />
 `CMD [ "sh", "/runImage"]`
 
 #### runImage script
 Previous Dockerfile will create the docker container and `TESTAR_dev\runImage` will execute TESTAR software inside the docker container.
 
-Declare we want to use default /bin/sh unix shell
-
+Declare we want to use default /bin/sh unix shell <br />
 `#!/bin/sh`
 
-Print informative instructions in the console
-
+Print informative instructions in the console <br />
 `cat /README.Docker`
 
-Start the virtual X-server enviroment, that allows TESTAR to execute GUI interaction
-
+Start the virtual X-server enviroment, that allows TESTAR to execute GUI interaction <br />
 `echo "Start Xvfb"
 /opt/bin/start-xvfb.sh &
 sleep 2`
 
-Move to TESTAR directory and execute it
-
+Move to TESTAR directory and execute it <br />
 `cd /testar/bin
 ./testar`
