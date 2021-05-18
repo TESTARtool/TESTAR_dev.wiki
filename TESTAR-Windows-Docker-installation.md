@@ -1,9 +1,15 @@
 ## TESTAR Windows Docker installation
 
 ### Requirements
-We need to install docker on Windows + Windows Subsystem for Linux (WSL)
+We need to install Docker on Windows + Windows Subsystem for Linux (WSL)
 - https://docs.docker.com/docker-for-windows/install/
 - https://docs.microsoft.com/es-es/windows/wsl/install-win10#step-4
+
+If Docker is installed correctly, you will be able to execute `docker --version` and `wsl -l -v` commands to verify the version of these tools. 
+
+Furthermore, if we open the `Docker Desktop` application we can verify in the lower left corner that Docker is running correctly.
+
+<img width="960" alt="docker_installed" src="https://user-images.githubusercontent.com/32359126/118696839-fd150c00-b80e-11eb-808b-ebfad23f29e5.PNG">
 
 ### Clone Git Repository to build the image locally
 Use a Windows (CR + LF) end of line, it can affect the correct `TESTAR_dev\runImage` script execution.
