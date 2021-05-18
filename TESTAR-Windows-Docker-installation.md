@@ -20,6 +20,8 @@ To avoid issues you can execute next git command before clone the docker proyect
 Now we can clone current docker repository:
 - `git clone https://github.com/TESTARtool/TESTAR_dev.git -b arend_kubernetes --single-branch`
 
+<img width="689" alt="clone_docker_repo" src="https://user-images.githubusercontent.com/32359126/118697557-b83da500-b80f-11eb-895a-db90821b9609.PNG">
+
 ### Mount directories: Windows host <-> Docker container
 Docker container can have a directory reference to our Windows host, if we use the `--mount` options.
 
