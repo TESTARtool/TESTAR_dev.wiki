@@ -23,11 +23,13 @@ Now we can clone current docker repository:
 <img width="689" alt="clone_docker_repo" src="https://user-images.githubusercontent.com/32359126/118697557-b83da500-b80f-11eb-895a-db90821b9609.PNG">
 
 ### Mount directories: Windows host <-> Docker container
-Docker container can have a directory reference to our Windows host, if we use the `--mount` options.
+Docker container needs a directory reference to our Windows host, we can do this using the `--mount` options.
 
-This will allow us to modify and customize settings protocols and store output results, from outside the docker container.
+This will allow us to modify and customize settings protocols and to store output results from outside the Docker container.
 
-To do this we need to adapt our Windows host directories, or edit in the `TESTAR_dev\makeAndRunDocker.bat` file last `docker run --mount` references:
+<img width="789" alt="docker_testardock" src="https://user-images.githubusercontent.com/32359126/118700746-49624b00-b813-11eb-93b0-2d311c3a093b.png">
+
+To do this we need to adapt our Windows host directories, or edit in the `TESTAR_dev\makeAndRunDocker.bat` file the `docker run --mount` references:
 
 1. Create the directories `C:\testardock\settings` and `C:\testardock\output` in our Windows enviroment.
 
@@ -35,6 +37,8 @@ To do this we need to adapt our Windows host directories, or edit in the `TESTAR
 Example `C:\Users\testar\Desktop\TESTAR_dev`
 
 3. Rename docker tag name `aslomp/testar:latest` if desired (also references)
+
+<img width="692" alt="docker_makeAndRun" src="https://user-images.githubusercontent.com/32359126/118701584-297f5700-b814-11eb-9b95-8c41c54515fb.PNG">
 
 ### Build the docker container
 
