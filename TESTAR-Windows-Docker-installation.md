@@ -42,7 +42,23 @@ Example `C:\Users\testar\Desktop\TESTAR_dev`
 
 ### Customize your protocol and settings in the mounted directory
 
-TODO
+Inside the settings mounted directory we need to include the desired webdriver java protocol with their settings. Also is important to mention that we need to create a `webdriver_xxxxxx.sse` file to indicate to TESTAR that we want to use that specific protocol when it runs.
+
+<img width="659" alt="settings_custom" src="https://user-images.githubusercontent.com/32359126/118706145-51bd8480-b819-11eb-9e93-39bbd839f47c.PNG">
+
+In the `test.settings` file there are some important settings that we need to customize:
+
+- `SUTConnectorValue = "/usr/bin/chromedriver"` <br />
+This is the internal Docker image directory where we can find the chromedriver tool
+
+- `ShowVisualSettingsDialogOnStartup = false` <br />
+Disable the TESTAR GUI, because will be displayed inside the container and no one will be able to interact with
+
+- `ShowSettingsAfterTest = false` + `VisualizeSelectedAction = false` + `FlashFeedback = false` <br />
+Disable more GUI options
+
+- `ProtocolCompileDirectory = /tmp` <br />
+Should be set to an internal directory of the Docker image e.g. /tmp (this is where the compiled java files are written to)
 
 ### How to build and execute the Docker container
 
