@@ -48,6 +48,9 @@ Inside the settings mounted directory we need to include the desired webdriver j
 
 In the `test.settings` file there are some important settings that we need to customize:
 
+- `Mode = Generate` <br />
+Inside Docker we only want to execute TESTAR in generate mode
+
 - `SUTConnectorValue = "/usr/bin/chromedriver"` <br />
 This is the internal Docker image directory where we can find the chromedriver tool
 
