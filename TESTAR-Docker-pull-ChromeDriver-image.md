@@ -2,6 +2,8 @@
 
 Every time changes are made to the TESTAR_dev master branch, github actions workflow allow us to compile TESTAR, build a docker image, and push that docker image to the public Docker Hub repository.
 
+![testar_chrome_image](https://user-images.githubusercontent.com/32359126/119332679-38895d80-bc89-11eb-845b-89ce719107a0.png)
+
 #### TESTAR available images
 
 https://hub.docker.com/u/testartool <br />
