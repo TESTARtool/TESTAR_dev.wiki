@@ -76,7 +76,7 @@ This is the Docker build instruction that will invoke the `TESTAR_dev\Dockerfile
 
 Finally, after the `Dockerfile` execution, we will run a Docker container using the mounted directories
 
-`docker run -d --shm-size=128M --mount type=bind,source="c:\testardock\output",target=/testar/bin/output --mount type=bind,source="C:\testardock\settings",target=/testar/bin/settings --mount type=bind,source="C:\Users\testar\Desktop\TESTAR_dev",target=/mnt aslomp/testar:latest`
+`docker run -d --shm-size=512M --mount type=bind,source="c:\testardock\output",target=/testar/bin/output --mount type=bind,source="C:\testardock\settings",target=/testar/bin/settings --mount type=bind,source="C:\Users\testar\Desktop\TESTAR_dev",target=/mnt aslomp/testar:latest`
 
 <img width="748" alt="launch_makeandrun" src="https://user-images.githubusercontent.com/32359126/118704723-ba0b6680-b817-11eb-8855-79a61c7347cf.PNG">
 
@@ -90,11 +90,8 @@ Download the chrome docker image we need to execute TESTAT with chromedriver <br
 Become superuser to have permissions <br />
 `USER root`
 
-Update the docker environment and install openjdk-14 TESTAR requirement <br />
-`RUN apt-get -o Acquire::Check-Valid-Until=false -o Acquire::Check-Date=false update && apt-get install -y openjdk-14-jdk`
-
-Install required x11 library to interact with the X-GUI <br />
-`RUN apt-get install -y libxkbcommon-x11-0`
+Update the docker environment and install openjdk-14 TESTAR requirement and install required x11 library to interact with the X-GUI <br />
+`RUN apt-get -o Acquire::Check-Valid-Until=false -o Acquire::Check-Date=false update && apt-get install -y openjdk-14-jdk libxkbcommon-x11-0`
 
 Add previous .tar distribution to this docker container <br />
 `ADD testar/target/distributions/testar.tar .`
