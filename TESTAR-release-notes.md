@@ -1,5 +1,18 @@
 # TESTAR release notes
 
+## ver 2.3.2 (27-May-2021)
+* Prepare TESTAR for SVT course
+* Added extra functions in GenericUtilsProtocol
+* Added an example of triggered compound action for Parabank protocol
+* Fix minor bugs
+
+## ver 2.3.1 (25-May-2021)
+* Added Dockerfile to build a TESTAR Chromedriver Docker image
+* Added github\worflows\docker.yml file to automatically build and push a TESTAR Chromedriver image to Docker Hub
+* Added testar-kubernetes.yaml file to allow the integration of TESTAR in the Kubernetes infrastructure
+* Added new reporting structure
+* Fix minor bugs
+
 ## ver 2.2.17 (3-May-2021)
 * Added a new setting to detect suspicious titles on multiple tags
 * TagsForSuspiciousOracle
