@@ -1,13 +1,5 @@
 ## Docker issues
 
-#### x11 library missing
-
-Sometimes, when the operating system image is being downloaded and installed, the x11 library that allows us to interact with the internal GUI of the Docker containers, is not installed correctly.
-
-This issue can be fixed by including the installation of the `libxkbcommon-x11-0` library in the Dockerfile file: <br />
-`RUN apt-get -o Acquire::Check-Valid-Until=false -o Acquire::Check-Date=false update && apt-get install -y openjdk-14-jdk` <br />
-`RUN apt-get install -y libxkbcommon-x11-0`
-
 #### Docker memory issue (System is offline!)
 
 Sometimes it happens that TESTAR indicates that the website under test is offline, and that the system has crashed. <br />
