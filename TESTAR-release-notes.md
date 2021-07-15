@@ -1,5 +1,14 @@
 # TESTAR release notes
 
+## ver 2.3.4 (1-Jul-2021)
+* Allow users to programmatically customize the State and Actions identifiers
+
+## ver 2.3.3 (17-Jun-2021)
+* Replay mode will create HTML, logs and sequence files
+* TESTAR checks if replay mode can not reproduce the actions
+* Infer the State Model in Replay mode
+* Fix issues writing the replayable fragment
+
 ## ver 2.3.2 (27-May-2021)
 * Prepare TESTAR for SVT course
 * Added extra functions in GenericUtilsProtocol
