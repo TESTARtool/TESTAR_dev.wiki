@@ -1,4 +1,4 @@
-## TESTAR Workflow
+## TESTAR Continuous Integration Workflow
 The TESTAR project uses the GitHub Actions Workflow feature together with a serie of Gradle tasks to test that the tool starts, connects and correctly detects desktop and web applications widgets.
 
 The workflow file `.github/workflows/gradle.yml` contains three jobs to build TESTAR inside a Windows, Linux and MacOS environments using Java 1.8.\
