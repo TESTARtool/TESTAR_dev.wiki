@@ -160,3 +160,42 @@ task createDatabaseOrientDB(type: Exec, dependsOn: downloadAndUnzipOrientDB){
     }
 }
 ```
+
+## TESTAR artifact result
+GitHub Actions Workflow feature also allow us to define and upload a file or folder as a result of a job step. Basically we want to indicate that the artifact of the test step is the TESTAR output folder, that contains the HTML, screenshots, logs, etc...
+
+```yaml
+name: Save runTestDesktopGenericCommandLineSuspiciousTitle HTML report artifact
+uses: actions/upload-artifact@v2
+with:
+  name: runTestDesktopGenericCommandLineSuspiciousTitle-artifact
+  path: D:/a/TESTAR_dev/TESTAR_dev/testar/target/install/testar/bin/notepad_command_and_suspicious
+```
+
+Because it is necessary to indicate the naming of the specific path to be uploaded as an artifact and because the name of the TESTAR output folder is based on the dynamic timestamp, we are doing a copy of the output folder name based on the `ApplicationName` setting value.
+
+```java
+// Example: testar/resources/workflow/settings/test_gradle_workflow_desktop_generic/Protocol_test_gradle_workflow_desktop_generic.java
+/**
+* This method is called after the last sequence, to allow for example handling the reporting of the session
+*/
+@Override
+protected void closeTestSession() {
+   super.closeTestSession();
+   try {
+      // Copy original TESTAR folder result testar/bin/output/timestamp
+      File originalFolder = new File(OutputStructure.outerLoopOutputDir).getCanonicalFile();
+      // To the desired Artifact testar/bin/ApplicationName
+      File artifactFolder = new File(Main.testarDir + settings.get(ConfigTags.ApplicationName,""));
+      FileUtils.copyDirectory(originalFolder, artifactFolder);
+   } catch(Exception e) {System.out.println("ERROR: Creating Artifact Folder");}
+}
+```
+
+This means that is better to use different `ApplicationName` setting values in the gradle test tasks to have different TESTAR artifacts for the test tasks.
+
+- gradle task `runTestDesktopGenericCommandLineSuspiciousTitle`
+> uses the `ApplicationName="notepad_command_and_suspicious`
+
+- Windows job step `name: Save runTestDesktopGenericCommandLineSuspiciousTitle HTML report artifact`
+> saves the artifact from `path: D:/a/TESTAR_dev/TESTAR_dev/testar/target/install/testar/bin/notepad_command_and_suspicious`
