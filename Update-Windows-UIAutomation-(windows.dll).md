@@ -10,3 +10,6 @@ and [clean_w10.bat](https://github.com/florendg/testar_floren/releases/download/
 4. Copy clean.bat and compile.bat to the folder windows/native_src within the TESTAR project
 5. Adapt compile.bat and clean.bat. Set *PATH* to the installation folder used in step 2.
 CALL "C:<*PATH*>\2017\BuildTools\Common7\Tools\VsDevCmd.bat" -arch=x64
+
+NOTE: TESTAR requires Visual Redistributable which can be downloaded from the following
+ [link]( https://go.microsoft.com/fwlink/?LinkId=746572 ). Also a JAVA 1.8 JDK is required.
