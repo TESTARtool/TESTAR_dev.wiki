@@ -1,5 +1,15 @@
 # TESTAR release notes
 
+## ver 2.3.5 (11-Dec-2021)
+* gradle wrapper version to 7.1.1
+* remove old Windows UIAutomation windows.dll build instructions from readme (move to wiki for advanced users)
+* Use the AbstractIDCustom tag (instead ConcreteID) to identify actions and states in QLearning and StateGraph algorithms
+* Update Dockerfile java version from openjdk-14-jdk to openjdk-16-jdk
+* Fix canvas exception for Replay mode with GUI actions visualization
+* Fix IllegalStateException null pointer if no message added
+* Fix log4j vulnerability
+* Temporal fix for github actions
+
 ## ver 2.3.4 (1-Jul-2021)
 * Allow users to programmatically customize the State and Actions identifiers
 
