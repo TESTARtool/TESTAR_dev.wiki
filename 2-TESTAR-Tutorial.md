@@ -1,3 +1,5 @@
+# Beginner's guide on how to use TESTAR
+
 ### Initial pop-up window to select TESTAR settings
 The first time we launch TESTAR, the tool does not know which protocol and settings use by default.  
 This pop-up window will appear to select a default protocol.  
@@ -12,7 +14,7 @@ Don't worry if you already selected another protocol, you can change it in the `
 
 ![image](https://user-images.githubusercontent.com/32359126/162958365-adc5a46a-a762-43df-ac62-2f8866e70fa0.png)
 
-# Starting up TESTAR for Windows Desktop applications
+## Starting up TESTAR for Windows Desktop applications
 
 ### Setting to connect with Windows Notepad
 
