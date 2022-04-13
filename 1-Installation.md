@@ -1,4 +1,4 @@
-# 1 Installation
+# Installation
 
 There are several options for TESTAR installation:
 * Using Docker containers with TESTAR (currently only for web apps)
