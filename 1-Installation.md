@@ -1,9 +1,9 @@
-# Installation
+# How to install TESTAR
 
 There are several options for TESTAR installation:
 * Using Docker containers with TESTAR (currently only for web apps)
-* Installing Java binaries of the latest TESTAR release
-* Using a virtual machine with TESTAR and other required software
+* Installing Java binaries of the latest TESTAR release: https://testar.org/images/development/testar_master_latest.zip
+* Installing a virtual machine with TESTAR and other required software https://testar.org/images/testar-windows10-20181106.ova
 * Building TESTAR from the Java source code
 * Hosted server with a virtual machine with TESTAR and other required software (limited availability)
 
