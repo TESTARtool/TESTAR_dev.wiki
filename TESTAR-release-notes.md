@@ -1,5 +1,26 @@
 # TESTAR release notes
 
+## ver 2.4.3 (26-Apr-2022)
+* Replace new line characters in the widget values
+* Allow to configure webdriver clickable CSS classes at runtime with spy mode
+* If OrientDB has no models open a web page with instructions in the Analysis mode
+* Update the java selenium version
+* Remove unused old code and Tags
+* Fix multiple tags functionality bug. Add JUnit tests to test it.
+* Add SUTConnectorValue domain and initial web domain to domains allowed
+
+## ver 2.4.2 (12-Apr-2022)
+* Add find widget with multiple tags functionality, and a GitHub Actions CI test
+
+## ver 2.4.1 (22-Mar-2022)
+* Added checkstyle plugin
+* Refactor testar packages and classes structure
+* Remove old graphdb and native java projects from the code structure
+* GitHub Actions: Remove chromedriver download task and use internal GitHub chromedriver executable
+* Retry action execution if derived actions are empty (because SUT is still updating but TESTAR tries to obtain the state too fast)
+* Fix webdriver execution without windows.dll
+* If Analysis server is already in use, detect and connect to it instead of printing an error
+
 ## ver 2.3.5 (11-Dec-2021)
 * gradle wrapper version to 7.1.1
 * remove old Windows UIAutomation windows.dll build instructions from readme (move to wiki for advanced users)
