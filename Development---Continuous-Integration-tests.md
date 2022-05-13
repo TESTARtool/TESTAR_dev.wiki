@@ -71,39 +71,18 @@ To allow the customization of these protocols, the folder `testar/resources/work
 ## TESTAR software dependencies
 All jobs are executed inside GitHub virtual environments on which it is necessary to download and prepare some software such as Selenium WebDriver executable and an OrientDB testar database.
 
-In our case we have created additional gradle tasks to download and execute these configurations:
+- For Selenium WebDriver it is important to maintain updated the Chrome browser and web driver executable versions updated.  
+GitHub staff updates the version of the browser and the executable weekly.  
+The location of the different web drivers is indicated here: https://github.com/actions/virtual-environments/blob/main/images/win/Windows2019-Readme.md
 
-- Webdriver gradle tasks download last chromedriver version with the use of the dependency `dependsOn: downloadAndUnzipChromedriver`
-
-```gradle
-// Download last win32 chromedriver 
-task downloadChromedriver(type: Download, dependsOn: installDist) {
-    group = 'test_testar_workflow'
-    description ='downloadChromedriver'
-
-    // This web URL give us the version information we need
-    ProcessBuilder builder = new ProcessBuilder().command('cmd', '/c', 'curl https://chromedriver.storage.googleapis.com/LATEST_RELEASE');
-    Process process = builder.start();
-    process.waitFor()
-
-    // Download last chromedriver executable, but do not overwrite if already exists
-    src 'https://chromedriver.storage.googleapis.com/' + process.text + '/chromedriver_win32.zip'
-    dest 'target/install/testar/bin'
-    overwrite false
-}
-
-// Extract Chromedriver from the downloaded file
-task downloadAndUnzipChromedriver(type: Copy, dependsOn: downloadChromedriver) {
-    group = 'test_testar_workflow'
-    description ='downloadAndUnzipChromedriver'
-
-    // Extract chromedriver executable from the zip file
-    from zipTree(new File(downloadChromedriver.dest, 'chromedriver_win32.zip'))
-    into downloadChromedriver.dest
-}
+To execute TESTAR with ChromeDriver we need to create a webdriver_protocol that uses this location in the settings file:
+```
+SUTConnector = WEB_DRIVER  
+SUTConnectorValue = "C:\\SeleniumWebDrivers\\ChromeDriver\\chromedriver.exe" "1920x900+0+0" "https://www.ou.nl"
 ```
 
-- State Model OrientDB tasks download version 3.0.34 and creating a new testar database with the use of the dependency `dependsOn: createDatabaseOrientDB`
+- To be able to test OrientDB, we have created additional Gradle tasks that download and create an OrientDB database.  
+State Model OrientDB tasks download version 3.0.34 and creating a new testar database with the use of the dependency `dependsOn: createDatabaseOrientDB`
 
 ```gradle
 // Download OrientDB 3.0.34 from the official wep page
