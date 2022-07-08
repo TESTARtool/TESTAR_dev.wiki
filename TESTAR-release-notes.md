@@ -1,8 +1,19 @@
 # TESTAR release notes
 
+## ver 2.5.0 (21-Jun-2022)
+* Add Verdicts to detect error and warning messages from the web browser
+* Add the Form filling feature and webdriver_formfilling protocol as an example
+* Refactor the OnlySaveFaultySequences feature and add it to the GUI
+* Add Verdict result to HTML output filename
+* Create a button in the HTML report to reverse the information order
+* Create an empty state if the javascript plugin does not return a widget tree (to fix XML pages issue)
+* Fix the pre-selection of a history back action if we did not derive any action
+* Fix Mouse move actions and visualization
+* Move isTypeable() to WebdriverProtocol
+
 ## ver 2.4.3 (26-Apr-2022)
 * Replace new line characters in the widget values
-* Allow to configure webdriver clickable CSS classes at runtime with spy mode
+* Allow configuring webdriver clickable CSS classes at runtime with spy mode
 * If OrientDB has no models open a web page with instructions in the Analysis mode
 * Update the java selenium version
 * Remove unused old code and Tags
