@@ -1,5 +1,22 @@
 # TESTAR release notes
 
+## ver 2.5.3 (11-Oct-2022)
+* Refactor the TESTAR execution modes (moving out of the DefaultProtocol monster)
+
+## ver 2.5.2 (27-Sep-2022)
+* Added new security package `testar/src/org/testar/securityanalysis`
+* Added the new protocol `webdriver_security_analysis` with an example that uses OWASP-Benchmark SUT
+* New passive analysis that allows TESTAR to validate the security aspects of the web headers
+* Three active analysis features that allow TESTAR to detect XSS, SQL injection and invalid token
+
+## ver 2.5.1 (1-Sep-2022)
+* Move Gradle workflow CI tasks to another file
+* Add form filling, browser console error, and OnlySaveFaultySequences checks in the workflow CI tests
+* If the force to foreground setting is enabled, allow TESTAR to connect to a Desktop app even if running in the background
+* Add the debuggingDistribution task to the build.gradle file to allow running TESTAR easily from the IDE
+* Add Debug TESTAR with IntelliJ IDE and Increase Java memory to the readme file
+* Update the selenium-java plugin version to 4.4.0
+
 ## ver 2.5.0 (21-Jun-2022)
 * Add Verdicts to detect error and warning messages from the web browser
 * Add the Form filling feature and webdriver_formfilling protocol as an example
