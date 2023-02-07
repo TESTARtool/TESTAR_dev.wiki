@@ -2,17 +2,20 @@
 
 In order to build the native code, a view of manual steps need to be executed;
 
-1. In order to build the windows native code, Nmake and the compile for Microsoft visual studio are required.
-These tools can be downloaded using the following [link](https://www.visualstudio.com/thank-you-downloading-visual-studio/?sku=BuildTools&rel=15#).
-2. Install the Visual Studio tools on your machine (remember the path where the tools are installed)
-3. Download [compile_w10.bat](https://github.com/florendg/testar_floren/releases/download/PERFORMANCE/compile_w10.bat) 
-and [clean_w10.bat](https://github.com/florendg/testar_floren/releases/download/PERFORMANCE/clean_w10.bat)
-4. Copy clean.bat and compile.bat to the folder windows/native_src within the TESTAR project
-5. Adapt compile.bat and clean.bat. Set *PATH* to the installation folder used in step 2.
-CALL "C:<*PATH*>\2017\BuildTools\Common7\Tools\VsDevCmd.bat" -arch=x64
+1. In order to build the windows native code, Nmake and the compile for Microsoft visual studio are required.  
+These tools can be downloaded using the following links:  
+[Visual Studio 2017 Build Tools](https://aka.ms/vs/15/release/vs_buildtools.exe)  
+[Visual Studio 2019 Build Tools](https://aka.ms/vs/16/release/vs_buildtools.exe)  
+[Visual Studio 2022 Build Tools](https://aka.ms/vs/17/release/vs_buildtools.exe)  
 
-**NOTE:** TESTAR requires Visual Redistributable which can be downloaded from the following
- [link]( https://go.microsoft.com/fwlink/?LinkId=746572 ). Also, a JAVA 1.8 JDK is required.
+2. Build Tools packages needed:  
+C++ tools, CLI tools, and one Windows SDK package for library dependencies.
+
+3. Open the **windows/native_src/clean_w10.bat** file, then adapt the Visual Studio PATH to your system:  
+`CALL "C:<*PATH*>\2017\BuildTools\Common7\Tools\VsDevCmd.bat" -arch=x64`
+
+4. Execute the `gradlew windowsDistribution` task, which compiles at the Java level.  
+Then uses **nmake** to compile the **windows/native_src/Makefile_w10** file to create a new `windows.dll` file.
 
 ## Windows 7 and Windows Server 2012
 
