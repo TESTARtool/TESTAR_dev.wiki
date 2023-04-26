@@ -50,3 +50,13 @@ Once the mobile device is ready and the Appium server configured and initialized
 
 # Docker architecture
 
+## Deploy virtual mobile emulator and Appium
+
+Following the [budtmo/docker-android](https://github.com/budtmo/docker-android) project, we provide a [docker-compose-android.yml](https://github.com/TESTARtool/TESTAR_dev/blob/fad351dfea5db71d0031eb3b1c3fcdf8c971a2cd/docker-compose-android.yml) file that allows to deploy and connect Docker containers to deploy a virtual mobile emulator and Appium as a remote service.
+
+* **INFO:** Running the Android emulator requires a Linux Host with KVM enabled
+* **RUN:** `docker-compose -f docker-compose-android.yml up`
+
+You can connect to port 6080 through the browser (on which these Docker services are deployed) to check that the mobile emulator and the Appium server are running.
+
+<img width="695" alt="docker_emulator" src="https://user-images.githubusercontent.com/32359126/234558516-46ba85de-38a3-4a91-80ae-112c8efd619f.png">
