@@ -69,3 +69,20 @@ Following the [budtmo/docker-android](https://github.com/budtmo/docker-android) 
 You can connect to port 6080 through the browser (on which these Docker services are deployed) to check that the mobile emulator and the Appium server are running.
 
 <img width="695" alt="docker_emulator" src="https://user-images.githubusercontent.com/32359126/234558516-46ba85de-38a3-4a91-80ae-112c8efd619f.png">
+
+## Running TESTAR with dockerized mobile applications
+
+In case of running the emulator and Appium inside docker containers, the user needs to configure the file `DesiredCapabilitiesDockerEmulator.json` to indicate to TESTAR:  
+* to which `deviceName` we want to connect (Docker emulator name created).  
+* the `platformName` that corresponds with the mobile platform (Android).  
+* the `app` to test (remote **raw** APK link that allows Appium to connect and download the application).  
+* the `automationName` that corresponds with the Appium mobile driver (UiAutomator2).  
+* the `appWaitActivity` to use a starting state to initialize the testing process.  
+* the `isEmulatorDocker` flag to indicate TESTAR we expect a remote docker container.  
+* the `ipAddressAppium` to remotely connect with the IP address of the Appium docker container.  
+
+![image](https://github.com/TESTARtool/TESTAR_dev/assets/32359126/efbd8146-dcb6-4b9d-bcd6-01c3436e1f60)
+
+Once the docker containers with the device emulator and Appium are running and the `DesiredCapabilitiesDockerEmulator.json` is configured, we can modify the SUT connector value and launch TESTAR SPY or GENERATE modes.
+
+![image](https://github.com/TESTARtool/TESTAR_dev/assets/32359126/0a07fa72-54d4-4f01-8356-df4baf5e3ff6)
