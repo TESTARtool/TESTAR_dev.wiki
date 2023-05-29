@@ -44,7 +44,7 @@ For security reasons, Appium client sessions can not request feature enablement 
 
 ## Running TESTAR with mobile applications
 
-The user needs to configure the file `DesiredCapabilities.json` to indicate to TESTAR:  
+The user needs to configure the file `./settings/android_generic/DesiredCapabilities.json` to indicate to TESTAR:  
 * to which `deviceName` we want to connect (AVD name created).  
 * the `platformName` that corresponds with the mobile platform (Android).  
 * the `app` to test (local APK).  
@@ -53,7 +53,9 @@ The user needs to configure the file `DesiredCapabilities.json` to indicate to T
 
 ![image](https://github.com/TESTARtool/TESTAR_dev/assets/32359126/236faa93-1eda-4bc7-8519-385992fabd05)
 
-Once the mobile device is ready, the Appium server initialized, and the `DesiredCapabilities.json` configured, we can launch TESTAR to SPY mobile applications or to GENERATE test sequences.
+Once the mobile device is ready, the Appium server initialized, and the `DesiredCapabilities.json` configured, we can launch TESTAR to SPY mobile applications or to GENERATE test sequences.  
+
+![image](https://github.com/TESTARtool/TESTAR_dev/assets/32359126/726fca10-908a-41b1-8ed6-33dc12d33059)
 
 <img width="959" alt="android_spy_mode" src="https://user-images.githubusercontent.com/32359126/234553981-736a915d-669d-4e3a-83c9-f44478c163dd.png">
 
@@ -72,7 +74,7 @@ You can connect to port 6080 through the browser (on which these Docker services
 
 ## Running TESTAR with dockerized mobile applications
 
-In case of running the emulator and Appium inside docker containers, the user needs to configure the file `DesiredCapabilitiesDockerEmulator.json` to indicate to TESTAR:  
+In case of running the emulator and Appium inside docker containers, the user needs to configure the file `./settings/android_generic/DesiredCapabilitiesDockerEmulator.json` to indicate to TESTAR:  
 * to which `deviceName` we want to connect (Docker emulator name created).  
 * the `platformName` that corresponds with the mobile platform (Android).  
 * the `app` to test (remote **raw** APK link that allows Appium to connect and download the application).  
