@@ -44,7 +44,16 @@ For security reasons, Appium client sessions can not request feature enablement 
 
 ## Running TESTAR with mobile applications
 
-Once the mobile device is ready and the Appium server configured and initialized, we can launch TESTAR to SPY mobile applications or to GENERATE test sequences.
+The user needs to configure the file `DesiredCapabilities.json` to indicate to TESTAR:  
+* to which `deviceName` we want to connect (AVD name created).  
+* the `platformName` that corresponds with the mobile platform (Android).  
+* the `app` to test (local APK).  
+* the `automationName` that corresponds with the Appium mobile driver (UiAutomator2).  
+* the `appWaitActivity` to use a starting state to initialize the testing process.  
+
+![image](https://github.com/TESTARtool/TESTAR_dev/assets/32359126/236faa93-1eda-4bc7-8519-385992fabd05)
+
+Once the mobile device is ready, the Appium server initialized, and the `DesiredCapabilities.json` configured, we can launch TESTAR to SPY mobile applications or to GENERATE test sequences.
 
 <img width="959" alt="android_spy_mode" src="https://user-images.githubusercontent.com/32359126/234553981-736a915d-669d-4e3a-83c9-f44478c163dd.png">
 
