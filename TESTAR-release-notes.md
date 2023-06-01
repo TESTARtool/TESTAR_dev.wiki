@@ -1,5 +1,41 @@
 # TESTAR release notes
 
+## 2.6.4 (16-May-2023)
+* (Edit protocol) Show Java compilation Exception if code is erroneous
+* Update chromedriver plugin
+* Fix model visualization mode exception
+* Build actions identifiers before returning retryDeriveAction
+* Escape possible special characters in ApplicationName and ApplicationVersion to avoid file stream exceptions
+
+## ver 2.6.3 (9-May-2023)
+* Add JDK Nashorn check for Edit Protocol launch
+* Fix widget filtering bug 
+* Fix suspiciousStringValueMatcher bug 
+* Fix Sikulix screenshot bug
+* Fix forcing the system to the foreground
+* Include ALT button for SPY filtering
+
+## ver 2.6.2 (10-Feb-2023)
+* Refactor action selector protocols to ActionSelectorProxy
+* Refactor DataManager to InputDataManager
+* Clean old ant files
+* Update selenium library dependencies versions
+* Update 01 and 02 HandsOn protocols
+* Update default Spy mode properties
+* Disable dialog Misc panel
+* Add a description for each ConfigTags settings
+* Create TypeableClasses for webdriver
+* Add Check Regex button in the TESTAR dialog
+* Bugs fixing
+
+## ver 2.6.1 (4-Jan-2023)
+* Remove the jumping between Generate and Record mode
+* Verify regular expressions in the test settings file
+* Fix ActivateSystem action when Calculator SUT freezes
+
+## ver 2.6.0 (5-Dec-2022)
+* Add the new Appium framework that allows TESTAR to connect and test Android and iOS mobile applications.
+
 ## ver 2.5.3 (11-Oct-2022)
 * Refactor the TESTAR execution modes (moving out of the DefaultProtocol monster)
 
