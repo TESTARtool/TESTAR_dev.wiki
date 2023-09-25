@@ -66,7 +66,7 @@ This is the internal Docker image directory where we can find the chromedriver t
 - `ShowVisualSettingsDialogOnStartup = false` <br />
 Disable the TESTAR GUI, because will be displayed inside the container and no one will be able to interact with
 
-- `ShowSettingsAfterTest = false` + `VisualizeSelectedAction = false` + `FlashFeedback = false` <br />
+- `VisualizeActions = false` + `FlashFeedback = false` <br />
 Disable more GUI options
 
 - `ProtocolCompileDirectory = /tmp` <br />
