@@ -8,6 +8,8 @@
 |  3 | Implemented | SmallPattern | Save and close button should toggle enable when changes are made in a form |
 |  . | ... | ... | ... |
 | 39 | Implemented | Data,Duplicates,Menu,List | Duplicate menu items |
+|  . | ... | ... | ... |
+| 99 | Implemented | Security,SpecialCharacter,Parsing | XSS injection attack |
 
 # Oracle verdict implementation example
 
