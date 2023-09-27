@@ -1,4 +1,4 @@
-# Oracle and action extension ideas implementation status overview
+# Implicit oracle and action extension ideas implementation status overview
 
 ID | Oracle or action idea | Labels | Implemented for | Coud be implemented for
 -- | -- | -- | -- | --
