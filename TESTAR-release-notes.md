@@ -1,5 +1,22 @@
 # TESTAR release notes
 
+## 2.6.6 (15-Sep-2023)
+* Add KeyBoardListener setting to fix [Keyboard Events](https://github.com/TESTARtool/TESTAR_dev/issues/195) 
+* Refactor NativeHookManager
+* Extend TESTAR settings validation
+* Add webdriver CI test for Linux and macOS
+* Fix: If SUTConnectorValue is empty, show a message and finish the main process
+* Fix: Android Spy mode screenshot
+* Update budtmo Android Docker dependencies
+* Update selenium and Dockerfile dependencies
+
+## 2.6.5 (27-Jun-2023)
+* Update parabank protocol for HandsOn exercises
+* Adding WdRemoteActions to send interaction actions at webdriver level instead of GUI-level
+* Add maxLength to WdTags
+* Check Nashor Enginer in Edit Protocol
+* Fix cast bugs in filtering and suspicious tags features
+
 ## 2.6.4 (16-May-2023)
 * (Edit protocol) Show Java compilation Exception if code is erroneous
 * Update chromedriver plugin
