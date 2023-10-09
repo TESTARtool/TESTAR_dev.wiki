@@ -27,25 +27,25 @@ To avoid issues you can execute next git command before clone the docker proyect
 - `git config --global core.autocrlf input`
 
 Now we can clone current docker repository:
-- `git clone https://github.com/TESTARtool/TESTAR_dev.git -b arend_kubernetes --single-branch`
+- `git clone https://github.com/TESTARtool/TESTAR_dev.git -b master --single-branch`
 
 <img width="689" alt="clone_docker_repo" src="https://user-images.githubusercontent.com/32359126/118697557-b83da500-b80f-11eb-895a-db90821b9609.PNG">
 
 ### Mount directories: Windows host <-> Docker container
-Docker container needs a directory reference to our Windows host, we can do this using the `--mount` options.
+Docker container needs a directory reference to our Windows host. We can do this using the `--mount` options.
 
 This will allow us to modify and customize settings protocols and to store output results from outside the Docker container.
 
 <img width="789" alt="docker_testardock" src="https://user-images.githubusercontent.com/32359126/118700746-49624b00-b813-11eb-93b0-2d311c3a093b.png">
 
-To do this we need to adapt our Windows host directories, or edit in the `TESTAR_dev\makeAndRunDocker.bat` file the `docker run --mount` references:
+To do this, we need to adapt our Windows host directories or edit in the `TESTAR_dev\makeAndRunDocker.bat` file the `docker run --mount` references:
 
 1. Create the directories `C:\testardock\settings` and `C:\testardock\output` in our Windows enviroment.
 
-2. Modify the default reference `C:\Users\a.slomp\Source\Repos\TESTAR_dev` to our `TESTAR_dev` directory: 
+2. Modify the default reference `C:\Users\TESTAR_dev` to our `TESTAR_dev` directory: 
 Example `C:\Users\testar\Desktop\TESTAR_dev`
 
-3. Rename docker tag name `aslomp/testar:latest` if desired (also references)
+3. Rename docker tag name `testar-local/testar:latest` if desired (also references)
 
 <img width="692" alt="docker_makeAndRun" src="https://user-images.githubusercontent.com/32359126/118701584-297f5700-b814-11eb-9b95-8c41c54515fb.PNG">
 
@@ -81,65 +81,15 @@ This gradle task will compile TESTAR and create a testar.tar distribution <br />
 
 This is the Docker build instruction that will invoke the `TESTAR_dev\Dockerfile` file to build an image with the specific tag name aslomp/testar:latest 
 
-`docker build -t aslomp/testar:latest .`
+`docker build -t testar-local/testar:latest .`
 
 Finally, after the `Dockerfile` execution, we will run a Docker container using the mounted directories
 
-`docker run -d --shm-size=512M --mount type=bind,source="c:\testardock\output",target=/testar/bin/output --mount type=bind,source="C:\testardock\settings",target=/testar/bin/settings --mount type=bind,source="C:\Users\testar\Desktop\TESTAR_dev",target=/mnt aslomp/testar:latest`
+`docker run -d --shm-size=512M --mount type=bind,source="c:\testardock\output",target=/testar/bin/output --mount type=bind,source="C:\testardock\settings",target=/testar/bin/settings --mount type=bind,source="C:\Users\testar\Desktop\TESTAR_dev",target=/mnt testar-local/testar:latest`
 
 <img width="748" alt="launch_makeandrun" src="https://user-images.githubusercontent.com/32359126/118704723-ba0b6680-b817-11eb-8855-79a61c7347cf.PNG">
 
 <img width="961" alt="after_build" src="https://user-images.githubusercontent.com/32359126/118704835-d14a5400-b817-11eb-8b38-641dbdf7db40.png">
-
-#### Overview of TESTAR Dockerfile
-
-Download the chrome docker image we need to execute TESTAT with chromedriver <br />
-`FROM selenium/standalone-chrome`
-
-Become superuser to have permissions <br />
-`USER root`
-
-Update the docker environment and install openjdk-14 TESTAR requirement and install required x11 library to interact with the X-GUI <br />
-`RUN apt-get -o Acquire::Check-Valid-Until=false -o Acquire::Check-Date=false update && apt-get install -y openjdk-14-jdk libxkbcommon-x11-0`
-
-Add previous .tar distribution to this docker container <br />
-`ADD testar/target/distributions/testar.tar .`
-
-Set the Java Home directory in our docker container environment <br />
-`ENV JAVA_HOME "/usr/lib/jvm/java-14-openjdk-amd64"`
-
-Set the display in our docker container environment, to know how to communicate with the GUI <br />
-`ENV DISPLAY=":99.0"`
-
-Copy the "TESTAR_dev\runImage" script inside the docker container, because is the one we use to launch TESTAR <br />
-`COPY runImage /runImage`
-
-Copy "TESTAR_dev\README.Docker" informative instructions <br />
-`COPY README.Docker /README.Docker`
-
-Add executable permissions to the runImage script <br />
-`RUN chmod 777 /runImage`
-
-Add a command line instruction to execute runImage script. This will execute this script if the docker container it is executed without specific commands <br />
-`CMD [ "sh", "/runImage"]`
-
-#### Overview of runImage script
-Previous Dockerfile will create the docker container and `TESTAR_dev\runImage` will execute TESTAR software inside the docker container.
-
-Declare we want to use default /bin/sh unix shell <br />
-`#!/bin/sh`
-
-Print informative instructions in the console <br />
-`cat /README.Docker`
-
-Start the virtual X-server enviroment, that allows TESTAR to execute GUI interaction <br />
-`echo "Start Xvfb"
-/opt/bin/start-xvfb.sh &
-sleep 2`
-
-Move to TESTAR directory and execute it <br />
-`cd /testar/bin
-./testar`
 
 #### Possible Docker issues
 
