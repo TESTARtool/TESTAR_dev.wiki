@@ -1,5 +1,13 @@
 # TESTAR release notes
 
+## 2.6.7 (10-Oct-2023)
+* Updating Gradle to [support Java 21](https://github.com/TESTARtool/TESTAR_dev/issues/373)
+* Official [Java support moved to Java 11, 17, and 21](https://github.com/TESTARtool/TESTAR_dev/issues/315)
+* Add [documentation about supported OS](https://github.com/TESTARtool/TESTAR_dev/issues/264)
+* Refactor Settings class and package
+* If AbstractStateAttributes is Empty, inform the user and assign a default one, but do not block TESTAR execution
+* Add [Dockerfile file to support docker images in ARM architectures](https://github.com/TESTARtool/TESTAR_dev/issues/374)
+
 ## 2.6.6 (15-Sep-2023)
 * Add KeyBoardListener setting to fix [Keyboard Events](https://github.com/TESTARtool/TESTAR_dev/issues/195) 
 * Refactor NativeHookManager
