@@ -178,3 +178,16 @@ This means that is better to use different `ApplicationName` setting values in t
 
 - Windows job step `name: Save runTestDesktopGenericCommandLineSuspiciousTitle HTML report artifact`
 > saves the artifact from `path: D:/a/TESTAR_dev/TESTAR_dev/testar/target/install/testar/bin/notepad_command_and_suspicious`
+
+## How to reproduce the Gradle CI tasks on your local computer
+To be able to run and replicate the Gradle tasks in your computer in order to reproduce and fix some functionality, you need to:
+1. Mimic the `ChromeDriver` folder that is being used in the GitHub environment with a chromedriver executable version that works with your Chrome Browser version (`C:\\SeleniumWebDrivers\\ChromeDriver\\chromedriver.exe`)
+2. Prepare a clean clone of the project: `gradlew clean`
+3. Prepare the TESTAR protocols: `gradlew init_workflow_test`
+4. Build the TESTAR project and execute JUnit tests: `gradlew build`
+5. Prepare an installed distribution of TESTAR: `gradlew installDist`
+6. Run the desired Gradle task. For example: `gradlew runTestDesktopGenericCommandLineOk`
+
+TESTAR will be launched automatically, and the Gradle test results will be created in the output folder.  
+`NOTE:` Use `gradlew` Gradle Wrapper commands if you are running the project outside an IDE. Or select and run `gradle` tasks if you are running the project from an IDE.  
+`WARNING:` When running these Gradle tests, use a screen resolution of 100% :)  
