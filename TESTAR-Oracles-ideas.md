@@ -107,8 +107,41 @@ ID | Oracle or action idea | Labels | Implemented for | Coud be implemented for
 # Oracle verdict implementation example
 
 ### 3: Save and close button should toggle enable when changes are made in a form
+On a detail page, a user can edit input fields. If a user does that, the Save (and Save and close) buttons should be enabled. When this button is enabled, the user can see unsaved changes. If the detail is for the new record, then the default state of the save buttons is enabled because the new record is not saved yet.
 
-...
+Examples:
+* Fields not saved by switching in the navigation tree
+* The ’Save’ button is immediately enabled when leaving a telephone field. This bug is the other way around. A user clicks on a field and does not make changes, but the Save button is enabled when it should not be.
+* MultiLineTextBox does not respond to cut/delete. The user selects â˘AŸcutâ˘A ´Z to the clipboard. The save and close buttons should be enabled because a change has been made in the content of a textbox.
+* Enable save buttons do not always go well
+
+Implementation Web   
+
+[private Verdict formButtonEnabledAfterTypingChangesVerdict(State state)](https://github.com/TESTARtool/TESTAR_dev/blob/6b022a26042ea0652e55672a84b59763fe4dd304/testar/resources/settings/webdriver_functional_digioffice/Protocol_webdriver_functional_digioffice.java#L575C25-L575C25)
+
+
+[public static Verdict formButtonMustBeDisabledIfNoChangesVerdict(State state)](https://github.com/TESTARtool/TESTAR_dev/blob/6b022a26042ea0652e55672a84b59763fe4dd304/testar/resources/settings/webdriver_functional_digioffice/Protocol_webdriver_functional_digioffice.java#L614)
+
+<details> <summary> Protocol usage example </summary>
+
+```java
+@Override
+protected Verdict getVerdict(State state) {
+	// Obtain suspicious title verdicts
+	Verdict verdict = super.getVerdict(state);
+
+	// Check the functional Verdict that detects if a form button is disabled after modifying the form inputs.
+	verdict = formButtonEnabledAfterTypingChangesVerdict(state);
+	if (shouldReturnVerdict(verdict)) return verdict;
+
+	// Check the functional Verdict that detects if a form button is enabled when it must not.
+	verdict = formButtonMustBeDisabledIfNoChangesVerdict(state);
+	if (shouldReturnVerdict(verdict)) return verdict;
+
+	return verdict;
+}
+```
+</details></details>
 
 ### 39: Duplicate menu items
 Detect duplicated items in an unnumbered list (UL)  
