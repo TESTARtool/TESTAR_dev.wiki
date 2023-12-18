@@ -231,9 +231,42 @@ actions.add (ac. pasteTextInto (widget, InputDataManager.getRandomTextFromCustom
 Invalid XML could be a phrase such as `<memo>alpha beta gamma`. The phrase has an opening `<memo>` XML tag, but no `</memo>` end tag. If the text is put through an XML parser, then this would raise an exception. There could also be a security issue because this phrase could show an XML Injection issue. After all, the input should be escaped before it is written as XML.
 
 Implementation Web and Windows
-This is implemented by adding the phrase '<memo>alpha beta gamma' to the custom_Input_data.txt file in the settings directory and using a pasteTextInfo action, which gets inputs from the file. The [custom_input_data.txt](testar/resources/settings/custom_input_data.txt) contains all kinds of weird strings.
-
 Similar as [4](#4-use-special-characters).
+
+### 6: Detect Unicode Replacement characters for incorrect parsed Unicode characters.
+Special characters such as é € ý ì could be transformed into a � [Unicode Replacement Character](https://www.compart.com/en/unicode/U+FFFD), which is often shown as a white question mark on black rhombus because it was unable to render the correct character.
+
+Examples bugs:
+* Question mark ’?’ as workflow comment shows parser error
+* é,è,í,ö,ü characters are converted to �,�,�,�,� during registration profile refresh
+* Change special characters in the signature after changing data
+* Unicode characters are not placed correctly in e-mail
+
+Implementation Web and Windows
+
+Implementation is twofold. First, some Unicode characters should be added as input characters, see [4](#4-use-special-characters). Second, a detection verdict is needed to detect if a Unicode Replacement Character is found by using the regular expression `.*\uFFFD.*`.
+
+[public static Verdict UnicodeReplacementCharacter(State state, Tag<String> tagTextChecker)](https://github.com/TESTARtool/TESTAR_dev/blob/6b022a26042ea0652e55672a84b59763fe4dd304/testar/src/org/testar/verdicts/GenericVerdict.java#L281C46-L281C46)
+
+<details> <summary> Protocol usage example </summary>
+
+```java
+@Override
+protected Verdict getVerdict(State state) {
+	// Obtain suspicious title verdicts
+	Verdict verdict = super.getVerdict(state);
+
+	// Check The replacement character � (often displayed as a black rhombus with a white question mark) is a symbol found in the Unicode standard at code point U+FFFD in the Specials table. It is used to indicate problems when a system is unable to render a stream of data to correct symbols
+	verdict = GenericVerdict.UnicodeReplacementCharacter(state, WdTags.WebTextContent);
+	if (shouldReturnVerdict(verdict)) return verdict;
+
+	return verdict;
+}
+```
+</details></details>
+
+
+
 
 ### 39: Duplicate menu items
 Detect duplicated items in an unnumbered list (UL)  
