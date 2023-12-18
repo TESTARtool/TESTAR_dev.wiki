@@ -265,8 +265,24 @@ protected Verdict getVerdict(State state) {
 ```
 </details></details>
 
+### 7: Select different configuration schemes
+If an app has configuration settings which are not (easy) available in the GUI then it may be worthwhile to let TESTAR startup a different configuration. 
 
+For example:
+* different users with different (user) settings and different permissions
+* module options on or off
+* different (common) customer configurations
 
+Example bugs:
+* Error message when opening page ’Overviews ->Main projects’
+* If a customer does not have a licence, the buttons X and Y are still visible
+* If a user has no rights to use feature X, two buttons are still visible on the toolbar
+
+Implementation Web and Windows
+
+Before each sequence, customise the user permission/role (login, database, etc.).
+
+Some generic implementations could be that TESTAR runs on multiple machines where it is logged in as different users with different configuration schemes/permissions. Or by running a batch file or PowerShell file before any sequence to configure the SUT in a different setting.
 
 ### 39: Duplicate menu items
 Detect duplicated items in an unnumbered list (UL)  
