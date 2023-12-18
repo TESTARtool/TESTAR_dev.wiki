@@ -130,7 +130,6 @@ The text with words Error, Exception, Exceptie, Fout, Probleem and Violation are
 
 </details></details>
 
-
 ### 3: Save and close button should toggle enable when changes are made in a form
 On a detail page, a user can edit input fields. If a user does that, the Save (and Save and close) buttons should be enabled. When this button is enabled, the user can see unsaved changes. If the detail is for the new record, then the default state of the save buttons is enabled because the new record is not saved yet.
 
@@ -167,6 +166,74 @@ protected Verdict getVerdict(State state) {
 }
 ```
 </details></details>
+
+### 4: Use special characters such as accent (') in text fields
+In programming languages, a lot of special symbols are used, such as '"<>!@#$%ˆ&*()_+ characters. If the user input is not correctly validated or cleaned some weird behaviour could be raised in the application. Some hacking techniques like SQL injection also use this to find their way into an application.
+
+Examples
+* Wrong extranet user generated if search name contains ' 
+* Document preview cannot be displayed if subject contains % sign
+* Strange character is not possible in e-mail addresses
+* Name cannot begin with '#' character, hexadecimal value 0x23
+
+Consider the following sql statement construction:
+
+```Java
+string sqlQuery = "SELECT * FROM Person WHERE Name LIKE '%" + textFromSearchField + "%'";
+```
+
+The variable textFromSearchField is retrieved from an inputfield where a user can type any text. If this text is a single quote character, the query which will be constructed is:
+
+```SQL
+SELECT * FROM Person WHERE Name LIKE '%'%'
+```
+
+This statement is now syntactically incorrect and will cause an exception on the SQL server. This is often not propagated to the end user, but for instance, a web application will give a 500 Internal Server error response.
+
+A similar character is the '@' character because it is often used to indicate parameter placeholders in SQL statements.
+
+```SQL
+SELECT * FROM Person WHERE ID = @p0
+```
+
+In the table below are some more examples of characters which could raise issues in a SUT.
+
+Input | Reason
+-- | --
+`’` | Could trigger a SQL injection vulnerability in the SUT. Microsoft SQL Server uses a single quote for text in queries.
+`”`| Could trigger a SQL injection vulnerability in the SUT. Microsoft Access uses a double quote for text in queries.
+`@#`| Could trigger a SQL injection vulnerability in the SUT. Parameters in queries are often prefixed with a @ sign.
+`01-01-2023` | Dutch date notation. Some forms in DigiOffice require a Dutch date in the past and enhance the exploring capability.
+`31-12-2023` | Dutch date notation. Some forms in DigiOffice require a future Dutch date and enhance the exploring capability.
+`15-09-200` | Dutch date notation for September 15th in the year 200. This could raise a Microsoft SQL exception if this input is not validated: An exception was caught during the execution of a retrieval query: SqlDateTime overflow. Must be between 1/1/1753 12:00:00 AM and 12/31/9999 11:59:59 PM.
+`A (261x)` | Concatenation of 261 ’A’ characters creates a long text input and may raise an overflow exception if the input needs to be validated or truncated. Database fields often have field lengths lower than 256 characters.
+`’ OR 1=1 OR ”=’` | Common SQL injection hack where all records could be exposed if SUT is vulnerable. This could lead to security and/or performance issues.
+`<script>console.error(’XSS is possible’); </script>`| Harmless XSS injection script. When this input is accepted and executed somewhere else in the SUT, then the error message ’XSS is possible’ is written to the console log and noticed by the Web browser console log oracle.
+`<memo>alpha beta gamma` | Invalid XML. Opening XML tag memo without a closing </memo>tag. This could raise parsing exceptions if the input is not parsed correctly.
+`{100}` | Common notation for using arguments while formatting strings with String.Format method in C#. If this text is not parsed safely and is used in a formatting function without 101 arguments, then is will throw: System.FormatException: Index (zero based) must be greater than or equal to zero and less than the size of the argument list.
+`南` | Chinese Unicode character. Which means South. If Unicode characters are not supported, then this will be shown as a question mark (?) or Unicode Replacement character. The Unicode Replacement character can be detected by an implicit test oracle.
+
+Implementation Windows and Web
+This is implemented by adding the accent (’) to the custom_Input_data.txt file in the settings directory and use a pasteTextInfo (listing 3) action which gets inputs from the file. The [custom_input_data.txt](testar/resources/settings/custom_input_data.txt) contains all kinds of weird strings, including quote/accent. 
+
+<details> <summary> Protocol usage example </summary>
+
+```java
+actions.add (ac. pasteTextInto (widget, InputDataManager.getRandomTextFromCustomInputDataFile (
+  System.getProperty (" user .dir ") + "/ settings / custom_input_data .txt"), true ));
+```
+
+[protected Set<Action> deriveActions(SUT system, State state) throws ActionBuildException](https://github.com/TESTARtool/TESTAR_dev/blob/6b022a26042ea0652e55672a84b59763fe4dd304/testar/resources/settings/webdriver_functional_digioffice/Protocol_webdriver_functional_digioffice.java#L703C82-L703C82)
+
+</details></details>
+
+### 5: Type invalid XML in inputfield
+Invalid XML could be a phrase such as `<memo>alpha beta gamma`. The phrase has an opening `<memo>` XML tag, but no `</memo>` end tag. If the text is put through an XML parser, then this would raise an exception. There could also be a security issue because this phrase could show an XML Injection issue. After all, the input should be escaped before it is written as XML.
+
+Implementation Web and Windows
+This is implemented by adding the phrase '<memo>alpha beta gamma' to the custom_Input_data.txt file in the settings directory and using a pasteTextInfo action, which gets inputs from the file. The [custom_input_data.txt](testar/resources/settings/custom_input_data.txt) contains all kinds of weird strings.
+
+Similar as [4](#4-use-special-characters).
 
 ### 39: Duplicate menu items
 Detect duplicated items in an unnumbered list (UL)  
