@@ -356,6 +356,47 @@ protected Verdict getVerdict(State state) {
 ```
 </details></details>
 
+### 11: Grammar or spellchecker integration
+You can use a grammar or spellchecker for GUI widgets which have text. A grammar and spelling checker is very powerful in detecting all kinds of issues, not only for normal spelling or grammar issues but also for detecting invalid output, such as unparsed HTML markup or comparable programmatic code in text widgets. Even missing variables in a formatted string could be spotted because the message contains multiple spaces. If the SUT supports multiple interface languages, then there could be issues that words or sentences are not translated into the correct language.
+
+Examples bugs:
+* The translation key ’ThereAreMenuItemsForThisMenu’ is not translated.
+* Title of dialog has the key ’RelationOrPerson’ instead of the translated value.
+* The e-mail template uses the fixed Dutch ’Kamer van Koophandel’ instead of ’Chamber of Commerce’. 
+* The Dutch word ’Geexporteerd’ should have been ’Geëxporteerd’. 
+* Log file contains misspelt word 'verkwerken' instead of 'verwerken'.
+* User language is changed, but the application is not looking at this setting and shows the user interface in the wrong language.
+* A strange text ’fas fa-clipboard-list’ is shown while hovering over an item.
+
+Implementation Web and Desktop
+
+The grammar and spelling checker library JLanguageTool is used because this library can be easily integrated and embedded into TESTAR. It is very fast and doesn’t need internet service to check texts. There may be more available libraries, but because we don’t have experience checking the GUI with a grammar and spelling checker, we use a pragmatic approach by trying out one first. The grammar and spelling checker is a generic verdict and could be used for all GUI applications that TESTAR supports.
+
+While testing the grammar and spelling checker with a SUT results in too many fault reports. This is because the checker is also checking user data, such as names of persons, businesses and documents. Next to the end-user data also SUT specific words and acronyms. In the management part of the SUT a power user can write C# and PowerShell scripts write HTML/Stringtemplate/XML markup and configure all kinds of fields and properties.
+This led to an enormous amount of what we consider false positives that the real spelling issues cannot be easily detected. By creating an ignore list (whitelist) of words and phrases in a text file the list gets more manageable. The new reported words and phrases are automatically
+added to this text file with the prefix ’//’. The tester could open this file and look for all the lines starting with this prefix and decide to fix the spelling error or whitelist the word or phrase. For a small or new application with limited text and user data, the spelling checker is probably valuable in its current implementation, but for this SUT there is more work to be done. 
+
+For example, JLanguageTool can be configured to fine-tune it for GUI testing by enabling/disabling specific grammar or spelling checker rules, adding words to the dictionary of JLanguageTool instead of using an ignore list, making a distinction between user entry data, configuration data and labels of
+widgets, and/or defining special spelling or grammar rules for graphical user interfaces.
+
+[public static Verdict SpellChecker(State state, Tag<String> tagTextChecker, Language languageChecker, String ignorePatternRegEx)](https://github.com/TESTARtool/TESTAR_dev/blob/6b022a26042ea0652e55672a84b59763fe4dd304/testar/src/org/testar/verdicts/GenericVerdict.java#L124C2-L124C130)
+
+<details> <summary> Protocol usage example </summary>
+
+```java
+@Override
+protected Verdict getVerdict(State state) {
+	// Obtain suspicious title verdicts
+	Verdict verdict = super.getVerdict(state);
+
+	Verdict spellCheckerVerdict = GenericVerdict.Spellchecker(state, WdTags.WebTextContent, new Dutch(), Arrays.asList(WdRoles.WdLABEL), Arrays.asList("t"), "");
+	if(spellCheckerVerdict != Verdict.OK) HTMLStateVerdictReport.reportStateVerdict(actionCount, state, spellCheckerVerdict);
+	return verdict;
+}
+```
+[Example usage in DigiOffice](https://github.com/TESTARtool/TESTAR_dev/blob/6b022a26042ea0652e55672a84b59763fe4dd304/testar/resources/settings/webdriver_functional_digioffice/Protocol_webdriver_functional_digioffice.java#L848C18-L848C18)
+</details></details>
+
 ### 39: Duplicate menu items
 Detect duplicated items in an unnumbered list (UL)  
 
