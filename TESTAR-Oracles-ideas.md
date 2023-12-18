@@ -106,6 +106,31 @@ ID | Oracle or action idea | Labels | Implemented for | Coud be implemented for
 
 # Oracle verdict implementation example
 
+### 0: Suspicious message oracle
+The suspicious message oracle is the built-in oracle that is supplied with TESTAR. This oracle should be used to detect error messages which a SUT can give. Some of the other oracle ideas can trigger error messages; therefore, it is important to always implement this suspicious message oracle.
+
+Examples:
+Text containing words like 'Exception', 'Error', 'Problem' or translations of these words if the program is in another language. Next there are probably false positives which should be excluded, such as a message containing the text 'Validation error'. 
+
+Implementation Web and Windows
+Tags that could be used for suspicious messages are:
+``` 
+Title;WebName;WebTagName;Desc;WebTextContent
+```
+
+The suspicious message verdict works with a matching regular expression, which can be configured in the TESTAR user interface.
+
+Example:
+<details> <summary> Protocol usage example </summary>
+The text with words Error, Exception, Exceptie, Fout, Probleem and Violation are suspicious, then exceptions to these rules are Validation error and Documents with error code. This list should be tailored for the System Under Test. 
+
+``` 
+^(?=.*[eE]rror.*|.*[eE]xcepti[o?]n.*|.*[Ee]xceptie.*|.*[fF]out.*|.*[pP]robleem.*|.*Violation.*)(?!.*[vV]alidation error.*|Documents with error code).*
+```
+
+</details></details>
+
+
 ### 3: Save and close button should toggle enable when changes are made in a form
 On a detail page, a user can edit input fields. If a user does that, the Save (and Save and close) buttons should be enabled. When this button is enabled, the user can see unsaved changes. If the detail is for the new record, then the default state of the save buttons is enabled because the new record is not saved yet.
 
