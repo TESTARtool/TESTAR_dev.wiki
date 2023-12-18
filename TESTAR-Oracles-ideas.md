@@ -112,7 +112,7 @@ On a detail page, a user can edit input fields. If a user does that, the Save (a
 Examples:
 * Fields not saved by switching in the navigation tree
 * The ’Save’ button is immediately enabled when leaving a telephone field. This bug is the other way around. A user clicks on a field and does not make changes, but the Save button is enabled when it should not be.
-* MultiLineTextBox does not respond to cut/delete. The user selects â˘AŸcutâ˘A ´Z to the clipboard. The save and close buttons should be enabled because a change has been made in the content of a textbox.
+* MultiLineTextBox does not respond to cut/delete. The user selects ‘cut’ to the clipboard. Save and close button should be enabled because a change has been made in the content of a textbox.
 * Enable save buttons do not always go well
 
 Implementation Web   
