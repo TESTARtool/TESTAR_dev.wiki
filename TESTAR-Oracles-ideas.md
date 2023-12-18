@@ -284,6 +284,78 @@ Before each sequence, customise the user permission/role (login, database, etc.)
 
 Some generic implementations could be that TESTAR runs on multiple machines where it is logged in as different users with different configuration schemes/permissions. Or by running a batch file or PowerShell file before any sequence to configure the SUT in a different setting.
 
+### 8: Widget clash detection faults
+Detect widgets are completely or partially overlapping each other. When widgets overlap, then parts of the text or input control are not visible or not visible at all (while they should be visible).
+
+Example bugs:
+
+Group title and navigation hyperlink overlap on Sitemap page in ParaBank.
+
+![Group title and navigation hyperlink overlap on Sitemap page in ParaBank.](https://github.com/TESTARtool/TESTAR_dev/assets/16424069/b67b5abc-56b6-472e-ab27-97fb9d2d44ad)
+
+Two buttons overlap on About us page in ParaBank
+
+![Two buttons overlap on About us page in ParaBank](https://github.com/TESTARtool/TESTAR_dev/assets/16424069/492759f7-ef31-4ab0-bab2-3514744e94a8)
+
+Implementation Web and Windows
+
+The overlap detection is implemented using the following idea. We assume that every widget should be contained in all its parent widgets to be visible to the user. If a child widget is not fully contained, then it is skipped for clash detection because it will not be shown in the GUI. Such a widget is out of the viewport of the parent widget. A parent widget should also be contained by its parents; this is a recursive calculation until there is no parent any more or a widget is not contained by its parent. After building this list of widgets that are contained (and thus visible), the clash detection on all levels can start for widgets that do not have a parent-child relationship. The clash is detected when the rectangles of two widgets are wholly or partially overlapped.
+
+While implementing this idea for a web application, widgets are sometimes visible outside of the rectangular area of their parent. This breaks the basic idea that a widget should be bound by its parents. In HTML/CSS it is possible to have a child widget has a fixed or static position or where the parent widget does not constrain its child. For example a parent DIV element with style `overflow: visible` means that child elements are shown even when they cross the boundaries of the parent widget. Or when a child widget has a style `position: fixed`, which means it will have a fixed position on the screen and not in the parent container element. There may be more options, but these were often found in the SUT.
+
+While developing the oracle idea there were some cases where widgets are supposed to overlap with other widgets. Examples are a DateTime picker which shows a calendar, a dropdown list, a menu system, a ’program is loading’ message, a hint, a splitter, a modal dialog, etc... These widgets should be whitelisted because they will give a lot of false positives otherwise. We could not think of a generic rule to skip those types of widgets. The only
+option is to make a SUT-specific whitelist of widgets that are allowed to clash with other widgets by specifying their Role or Class names to the clash detection function.
+
+When a clash is detected between two widgets it is important to present this in a convenient way in the HTML report. To visualize the clashes in the GUI we borrow the visualization of Building Information Modelling software Autodesk Revit. This software can detect clashes in building elements. This software grey out all the building elements except the clashing element. The clashing elements get a vivid color such as yellow, green or purple.
+
+We transplant this coloring idea to the presentation of widget clashes into TESTAR by converting the color screenshot to grey colors and drawing the clashing widgets as overlays with transparent colored overlays. The clashing parts will get the mixed color of the two colors. We choose blue and red, so it will become purple, see figure in its normal form and 66 when TESTAR reports clashes.
+
+Normal coloring in example page:
+
+![Normal coloring in example page](https://github.com/TESTARtool/TESTAR_dev/assets/16424069/b0075456-ccb8-4fcb-8cf9-2774f20cc9a8)
+
+Clashing detection coloring in example page:
+
+![Clashing detection coloring in example page](https://github.com/TESTARtool/TESTAR_dev/assets/16424069/709fb6e8-ea52-44bd-9cb3-c2aa17bf5dbb)
+
+[public static Verdict WidgetClashDetection(State state,  List<Role> ignoredRoles,  List<String> ignoredClasses, boolean joinVerdicts, boolean checkLeafWidgetsOnly, boolean checkWebStyles)](https://github.com/TESTARtool/TESTAR_dev/blob/6b022a26042ea0652e55672a84b59763fe4dd304/testar/src/org/testar/verdicts/GenericVerdict.java#L497)
+
+<details> <summary> Protocol usage example </summary>
+
+```java
+@Override
+protected Verdict getVerdict(State state) {
+	// Obtain suspicious title verdicts
+	Verdict verdict = super.getVerdict(state);
+
+        // Check the functional Verdict that detects if two widgets overlap
+	// Also, add the roles or the classes of the widget sub-trees are needed to ignore
+ 	verdict = GenericVerdict.WidgetClashDetection(state, 
+			Arrays.asList(WdRoles.WdCOL, WdRoles.WdCOLGROUP), // ignoredRoles, 
+        Arrays.asList(
+                /* whitelist: */
+                    "multipleFindsWrapper",
+                    "workspace-wrapper",
+                    "modalOverlay",
+                    "cke", // CKE editor 
+                    
+                /* temporary until bug solved: */
+                    "main-page-preview",
+                    "ad",
+                    "navImageContainer",
+                    "workspace-container",
+                    "workspace-toggler"
+                             ), //ignoredClasses
+                true,   // joinVerdicts	
+                false,  // checkOnlyLeafWidgets
+                true);  // checkWebStyles	
+ 		if (shouldReturnVerdict(verdict)) return verdict;
+
+	return verdict;
+}
+```
+</details></details>
+
 ### 39: Duplicate menu items
 Detect duplicated items in an unnumbered list (UL)  
 
