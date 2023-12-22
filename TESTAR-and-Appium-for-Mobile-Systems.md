@@ -36,9 +36,9 @@ You can install Appium on your computer using the **NPM** package manager.
 
 To verify Appium is installed correctly, you can launch the Appium server in a command prompt by executing:  
 
-`appium --relaxed-security --base-path /wd/hub`  
+`appium --relaxed-security --session-override --base-path /wd/hub`  
 
-For security reasons, Appium client sessions can not request feature enablement via capabilities. However, we use the `--relaxed-security` parameter for local testing purposes to disable this security temporarily. Furthermore, we use the `--base-path /wd/hub` to enable the path direction on which TESTAR requests the connection with Appium.
+For security reasons, Appium client sessions can not request feature enablement via capabilities. However, we use the `--relaxed-security` parameter for local testing purposes to disable this security temporarily. The command `--session-override` is used to re-run multiple test instances. Furthermore, we use the `--base-path /wd/hub` to enable the path direction on which TESTAR requests the connection with Appium.
 
 <img width="639" alt="appium_running" src="https://user-images.githubusercontent.com/32359126/234554306-839cf439-c77a-44cf-ae26-940180fe1351.png">
 
