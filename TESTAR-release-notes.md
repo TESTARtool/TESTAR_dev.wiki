@@ -1,5 +1,12 @@
 # TESTAR release notes
 
+## 2.6.8 (19-Dec-2023)
+* Implement a reporting framework to manage multiple report formats
+* Add Inner and Outer HTML WdTags
+* Update Action <-> Widget mapping
+* Fix the creation of replayable files for web systems
+* Update Selenium and Appium dependencies
+
 ## 2.6.7 (10-Oct-2023)
 * Updating Gradle to [support Java 21](https://github.com/TESTARtool/TESTAR_dev/issues/373)
 * Official [Java support moved to Java 11, 17, and 21](https://github.com/TESTARtool/TESTAR_dev/issues/315)
