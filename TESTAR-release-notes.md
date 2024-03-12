@@ -1,5 +1,17 @@
 # TESTAR release notes
 
+## 2.6.10 (19-Mar-2024)
+* Add GitHub dependabot for selenium java dependency
+* Add automatic TESTAR release workflow
+* Refactor [CodingManager state and actions AbstractID and ConcreteID identifiers](https://github.com/TESTARtool/TESTAR_dev/issues/317)
+* Refactor [Widget toString prints all children values instead of the current widget](https://github.com/TESTARtool/TESTAR_dev/issues/384)
+* Remove the deprecated HTML report package and unused batch metrics scripts
+
+## 2.6.9 (9-Jan-2024)
+* Adding LogOracle implementation that allows detecting suspicious titles in log files and system command outputs using Regex expressions
+* Fix [TESTAR reporting crashes when a ScreenshotPath Tag is not available](https://github.com/TESTARtool/TESTAR_dev/issues/380)
+* Fix [TESTAR latestState is not updated in specific system protocols](https://github.com/TESTARtool/TESTAR_dev/issues/381)
+
 ## 2.6.8 (19-Dec-2023)
 * Implement a reporting framework to manage multiple report formats
 * Add Inner and Outer HTML WdTags
