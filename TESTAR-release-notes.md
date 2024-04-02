@@ -1,5 +1,8 @@
 # TESTAR release notes
 
+## 2.6.11 (2-Apr-2024)
+* Update Selenium dependencies from 4.16.1 to 4.19.1
+
 ## 2.6.10 (19-Mar-2024)
 * Add GitHub dependabot for selenium java dependency
 * Add automatic TESTAR release workflow
