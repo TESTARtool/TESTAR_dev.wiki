@@ -1,5 +1,9 @@
 # TESTAR release notes
 
+## 2.6.12 (7-May-2024)
+* Update Selenium dependencies from 4.19.1 to 4.20.0
+* Update MacOS chromedriver runner dependency
+
 ## 2.6.11 (2-Apr-2024)
 * Update Selenium dependencies from 4.16.1 to 4.19.1
 
