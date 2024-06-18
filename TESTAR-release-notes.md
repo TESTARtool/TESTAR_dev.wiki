@@ -1,5 +1,13 @@
 # TESTAR release notes
 
+## 2.6.14 (18-Jun-2024)
+* Update Selenium dependencies from 4.20.0 to 4.21.0
+
+## 2.6.13 (21-May-2024)
+* Derive actions in Qt applications
+* Enable SUTProcesses settings for multi-processes
+* Remove old debugging code from the Windows StateFetcher class
+
 ## 2.6.12 (7-May-2024)
 * Update Selenium dependencies from 4.19.1 to 4.20.0
 * Update MacOS chromedriver runner dependency
