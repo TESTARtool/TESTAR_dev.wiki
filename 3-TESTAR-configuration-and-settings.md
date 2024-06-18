@@ -52,6 +52,14 @@ in the SUT main window. The SUT must be manually started and closed.
 
 ``SUTConnectorValue = notepad.exe``
 
+## Connect with a multi-processes SUT (Advanced dialog)
+Indicate with regular expressions which processes conform to the SUT  
+This also works for SUTs that invoke the primary process using a launcher   
+
+``SUTProcesses = .*notepad.exe.*``
+
+![image](https://github.com/TESTARtool/TESTAR_dev/assets/32359126/3894f5d8-8edd-4795-ae80-90f88b1b4ded)
+
 ## Java Swing & Access Bridge
 Activate the Java Access Bridge in your Windows System in order to test Java Swing applications
 
