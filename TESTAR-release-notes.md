@@ -1,5 +1,12 @@
 # TESTAR release notes
 
+## 2.6.16 (8-Jul-2024)
+* Update Selenium dependencies from 4.21.0 to 4.22.0
+
+## 2.6.15 (25-Jun-2024)
+* Fix issue 129 by updating the protocol desktop_widget_recognition
+* For the image recognition, we clear the green/red dots from the canvas before taking the screenshot 
+
 ## 2.6.14 (18-Jun-2024)
 * Update Selenium dependencies from 4.20.0 to 4.21.0
 
