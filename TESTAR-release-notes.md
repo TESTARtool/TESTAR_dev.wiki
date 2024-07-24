@@ -1,5 +1,9 @@
 # TESTAR release notes
 
+## 2.6.17 (24-Jul-2024)
+* Update Selenium dependencies from 4.22.0 to 4.23.0
+* Delete the old KNOWN_ISSUES file (being tracked in GitHub issues)
+
 ## 2.6.16 (8-Jul-2024)
 * Update Selenium dependencies from 4.21.0 to 4.22.0
 
