@@ -1,5 +1,8 @@
 # TESTAR release notes
 
+## 2.6.18 (30-Jul-2024)
+* Add Chromedriver flag to disable search engine selector
+
 ## 2.6.17 (24-Jul-2024)
 * Update Selenium dependencies from 4.22.0 to 4.23.0
 * Delete the old KNOWN_ISSUES file (being tracked in GitHub issues)
