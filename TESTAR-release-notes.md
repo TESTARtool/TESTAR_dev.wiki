@@ -1,5 +1,10 @@
 # TESTAR release notes
 
+## 2.6.19 (2-Aug-2024)
+* Fix Java Swing EXCEPTION_ACCESS_VIOLATION for JDK > 8
+* Move the Access Bridge checkbox option from the StateModel panel to the Advanced panel
+* Create a GitHub Actions CI test to check java swing
+
 ## 2.6.18 (30-Jul-2024)
 * Add Chromedriver flag to disable search engine selector
 
