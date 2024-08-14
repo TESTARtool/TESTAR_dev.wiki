@@ -1,5 +1,8 @@
 # TESTAR release notes
 
+## 2.6.20 (14-Aug-2024)
+* Update Selenium dependencies from 4.23.0 to 4.23.1
+
 ## 2.6.19 (2-Aug-2024)
 * Fix Java Swing EXCEPTION_ACCESS_VIOLATION for JDK > 8
 * Move the Access Bridge checkbox option from the StateModel panel to the Advanced panel
