@@ -1,5 +1,43 @@
 # TESTAR release notes
 
+## 2.6.29 (28-Jan-2025)
+* Add an OTP feature in TESTAR to enable reading 6-digit codes for two-factor authentication
+* Fix [Webdriver module hangs when starting a new sequence](https://github.com/TESTARtool/TESTAR_dev/issues/412)
+* Fix a NumberFormatException with invalid maxLength web properties
+
+## 2.6.28 (22-Jan-2025)
+* Update Selenium dependencies from 4.27.0 to 4.28.0
+
+## 2.6.27 (10-Dec-2024)
+* Add `io.appium:java-client` dependency to dependabot
+* Updated [Appium Capabilities](https://appium.io/docs/en/2.0/guides/caps/)
+* Create `test-ubuntu-android.yml` to launch an Android emulator, Appium, then TESTAR CI tests
+* Rename release and test workflow files
+* Show pasted text in SPY mode
+
+## 2.6.26 (3-Dec-2024)
+* Update Selenium dependencies from 4.26.0 to 4.27.0
+
+## 2.6.25 (19-Nov-2024)
+* Update Selenium dependencies from 4.25.0 to 4.26.0
+
+## 2.6.24 (29-Oct-2024)
+* Add `testar\coverage` framework
+* Add `testar\coverage\jacoco` implementation
+* Fix [HtmlReporter crashes when action is missing the Desc tag](https://github.com/TESTARtool/TESTAR_dev/issues/407)
+
+## 2.6.23 (25-Oct-2024)
+* Update Selenium dependencies from 4.24.0 to 4.25.0
+
+## 2.6.22 (18-Sep-2024)
+* Detect if swing widgets are enabled or disabled
+* Improve the detection of top-level containers for JFrame panel elements
+* Detect top-level actionable widgets by default for Swing apps
+* Update Java Swing CI test to detect disabled widgets in SwingSet2
+
+## 2.6.21 (10-Sep-2024)
+* Update Selenium dependencies from 4.23.1 to 4.24.0
+
 ## 2.6.20 (14-Aug-2024)
 * Update Selenium dependencies from 4.23.0 to 4.23.1
 
