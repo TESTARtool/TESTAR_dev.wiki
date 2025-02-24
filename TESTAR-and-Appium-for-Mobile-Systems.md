@@ -88,3 +88,9 @@ In case of running the emulator and Appium inside docker containers, the user ne
 Once the docker containers with the device emulator and Appium are running and the `DesiredCapabilitiesDockerEmulator.json` is configured, we can modify the SUT connector value and launch TESTAR SPY or GENERATE modes.
 
 ![image](https://github.com/TESTARtool/TESTAR_dev/assets/32359126/0a07fa72-54d4-4f01-8356-df4baf5e3ff6)
+
+# Installing Android on VMware ESXi
+
+This guide may be helpful for stakeholders that have interest in deploying an Android virtual device in virtual servers like VMware ESXi:  
+
+https://www.nakivo.com/blog/installing-android-on-vmware-esxi-a-how-to-guide/
