@@ -1,6 +1,6 @@
 ## State Model / Graph database support
-TESTAR uses orientdb graph database http://orientdb.com , to create TESTAR GUI State Models.  
-Detected Widget's, Actions, States and their respective relations are recorded to this graph database.  
+TESTAR uses the [OrientDB graph database](http://orientdb.com), to create TESTAR GUI State Models.  
+Detected Widget's, Actions, States and their respective relations are recorded to this graph database.
 
 ### Use of the State Mode and the graph database
 The State Model consists on Widgets and States obtained from getState() method together with Actions of deriveActions() method. This model is stored in three different layers: Abstract, Concrete and Sequence.
