@@ -4,11 +4,29 @@ Detected Widgets, Actions, States, and their respective relations are recorded t
 
 ### Use of the State Mode and the graph database
 The State Model consists of Widgets and States obtained from the `getState()` method, together with Actions of the `deriveActions()` method. This model is stored in three different layers: 
-* Abstract layer (top): Identify and create an abstract model for a specific SUT by using the subset of widget properties from the selected abstraction mechanism. 
-* Concrete layer (middle): Identify and create a concrete model for a specific SUT by using the complete subset of widget properties. 
-* Sequence layer (bottom): Describes step-by-step the test sequences executed by TESTAR.
 
-![State_Model_resize](https://github.com/user-attachments/assets/bd85ffdf-fae7-48dd-a158-e68a862b5637)
+<table>
+<tr>
+<td>
+
+* **Abstract layer (top):** Identify and create an abstract model for a specific SUT by using the subset of widget properties from the selected abstraction mechanism.  
+
+
+
+* **Concrete layer (middle):** Identify and create a concrete model for a specific SUT by using the complete subset of widget properties.  
+
+
+
+* **Sequence layer (bottom):** Describes step-by-step the test sequences executed by TESTAR.  
+
+</td>
+<td>
+
+<img src="https://github.com/user-attachments/assets/bd85ffdf-fae7-48dd-a158-e68a862b5637" alt="State Model" width="300"/>
+
+</td>
+</tr>
+</table>
 
 ### Download OrientDB 3.2.39 GA Community Edition
 https://www.orientdb.org/download  
