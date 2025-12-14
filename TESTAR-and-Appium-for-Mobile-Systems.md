@@ -29,7 +29,10 @@ You can install Appium on your computer using the **NPM** package manager.
   
 3. **Install Appium uiautomator2 driver:** Appium is already installed with NPM, but you also need to install a mobile driver to connect and interact with mobile environments. You can type the command:  
 
-  `appium driver install uiautomator2`  
+  ```
+  appium driver uninstall uiautomator2
+  appium driver install uiautomator2@4.2.8  
+  ```
 
   Finally, to verify the driver installation, you can type:  
 
