@@ -10,7 +10,7 @@ Android Studio contains the Android Virtual Device (AVD) feature, which allows s
 
 <img width="958" alt="emulator_running" src="https://user-images.githubusercontent.com/32359126/234551767-5580a379-9205-43d5-9409-2be742d9e483.png">
 
-## Installing Appium
+## Installing Appium v2
 
 You can install Appium on your computer using the **NPM** package manager. 
 
