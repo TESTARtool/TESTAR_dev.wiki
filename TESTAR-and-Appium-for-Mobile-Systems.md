@@ -18,9 +18,12 @@ You can install Appium on your computer using the **NPM** package manager.
 
 2. **Install Appium with npm:** Once NPM is installed in your system, you can install the Appium project by opening a command prompt and typing:  
 
-  `npm i -g appium@next`  
+  ```
+  npm uninstall -g appium
+  npm install -g appium@^2
+  ```
 
-  After the installation, verify you are using some Appium version 2.0.0 by typing:  
+  After the installation, verify you are using some Appium version 2.X.Y by typing:  
 
   `appium --version`  
   
@@ -31,14 +34,6 @@ You can install Appium on your computer using the **NPM** package manager.
   Finally, to verify the driver installation, you can type:  
 
   `appium driver list --installed`  
-
-**Other cleaning and install commands**
-
-```
-npm uninstall -g appium
-npm install -g appium@latest
-appium driver list --installed --updates
-```
 
 ## Running Appium
 
