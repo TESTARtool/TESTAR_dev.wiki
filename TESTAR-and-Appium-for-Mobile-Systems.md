@@ -48,6 +48,8 @@ For security reasons, Appium client sessions can not request feature enablement 
 
 <img width="639" alt="appium_running" src="https://user-images.githubusercontent.com/32359126/234554306-839cf439-c77a-44cf-ae26-940180fe1351.png">
 
+**Troubleshooting** We recommend running Appium from an external Windows Command Prompt, PowerShell, or bash, rather than from IDEs like Visual Studio. Running Appium since IDEs can provoke middleware IP connection issues.
+
 ## Running TESTAR with mobile applications
 
 The user needs to configure the file `./settings/android_generic/DesiredCapabilities.json` to indicate to TESTAR:  
