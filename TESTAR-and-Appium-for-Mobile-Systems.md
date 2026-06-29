@@ -20,7 +20,7 @@ You can install Appium on your computer using the **NPM** package manager.
 
   ```
   npm uninstall -g appium
-  npm install -g appium@^2
+  npm install appium@2.19.0
   ```
 
   After the installation, verify you are using some Appium version 2.X.Y by typing:  
