@@ -1,17 +1,17 @@
 # Implicit oracle and action extension ideas implementation status overview
 
-ID | Oracle or action idea | Labels | Implemented for | Coud be implemented for
+ID | Oracle or action idea | Labels | Implemented for | Could be implemented for
 -- | -- | -- | -- | --
-0 | Suspicious message oracle | ErrorsInOutput, Text | Desktop, Web | Desktop, Web
-1 | Check that after   choosing an item in dropdownlist, the item should have the chosen value | SmallPattern |   | Desktop, Web
-2 | Detect growing   database tables | Data, DB, Grow,   Performance |   | Desktop, Web
+0 | Suspicious message oracle | ErrorsInOutput, Text | Desktop, Web, Android | Desktop, Web, Android
+1 | Check that after   choosing an item in dropdownlist, the item should have the chosen value | SmallPattern |   | Desktop, Web, Android
+2 | Detect growing   database tables | Data, DB, Grow,   Performance |   | Desktop, Web, Android
 [3](#3-save-and-close-button-should-toggle-enable-when-changes-are-made-in-a-form) | Save and close button   should toggle enable when changes are made in a form | SmallPattern | Web | Desktop, Web
-4 | Use accent (')   character in text fields | Security,   SpecialCharacter, Parsing | Web | Desktop, Web
-5 | Type invalid XML in   inputfield, such as ‘<memo> bla bla bla’. | Security,   SpecialCharacter, Parsing | Web | Desktop, Web
-6 | Detect Unicode   Replacement Character for special characters such as é € ý ì | SpecialCharacters,   Conversion, Parsing | Web | Desktop, Web
-7 | Select different   configuration schemes | Environment | Web | Desktop, Web
-8 | Widget clash   detection | Visual | Web | Desktop, Web
-9 | Search on an unreal   value (such as a random Guid value) should not show results in a search form | Data, SmallPattern |   | Desktop, Web
+4 | Use accent (')   character in text fields | Security,   SpecialCharacter, Parsing | Web, Android | Desktop, Web, Android
+5 | Type invalid XML in   inputfield, such as ‘<memo> bla bla bla’. | Security,   SpecialCharacter, Parsing | Web | Desktop, Web, Android
+6 | Detect Unicode   Replacement Character for special characters such as é € ý ì | SpecialCharacters,   Conversion, Parsing | Web, Android | Desktop, Web, Android
+7 | Select different   configuration schemes | Environment | Web, Android | Desktop, Web, Android
+8 | Widget clash   detection | Visual | Web | Desktop, Web, Android
+9 | Search on an unreal   value (such as a random Guid value) should not show results in a search form | Data, SmallPattern |   | Desktop, Web, Android
 10 | Save and close should   always close form or give a validation error | Data, SmallPattern |   | Desktop, Web
 11 | Grammar or   spellchecker integration | Text | Desktop, Web | Desktop, Web
 12 | Dropdown lists with   only one item can be suspicious | Data, OneItem, List | Web | Desktop, Web
